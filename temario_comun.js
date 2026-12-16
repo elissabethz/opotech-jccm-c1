@@ -392,4 +392,413 @@ window.TEMARIO_COMUN = [
         q: "¿Cuál es el umbral máximo de valor estimado para que un contrato de suministros o de servicios pueda tramitarse como contrato menor?",
         options: ["Inferior a 15.000 euros", "Inferior a 40.000 euros", "Inferior a 60.000 euros", "Inferior a 18.000 euros"],
         answer: 0,
-        explanation: "El artículo 118.1 LCSP establece que se consideran contratos menores los de valor estimado inferior a 40.000 euros en obras y a 15.000 euros en suministro
+        explanation: "El artículo 118.1 LCSP establece que se consideran contratos menores los de valor estimado inferior a 40.000 euros en obras y a 15.000 euros en suministro o servicios."
+      },
+      {
+        q: "¿Cuál de los siguientes importes económicos de un contrato público incluye expresamente el Impuesto sobre el Valor Añadido (IVA)?",
+        options: ["El valor estimado del contrato", "El presupuesto base de licitación", "La garantía definitiva", "El umbral SARA"],
+        answer: 1,
+        explanation: "El presupuesto base de licitación (art. 100) es el límite máximo de gasto que puede comprometer el órgano de contratación, incluido el IVA; el valor estimado (art. 101) se calcula sin IVA."
+      }
+    ]
+  },
+  {
+    id: "comun-6",
+    block: "comun",
+    num: 6,
+    title: "El Personal al Servicio de la Administración de la JCCM (Ley 4/2011)",
+    epigrafe: "El personal al servicio de la Administración de la Junta de Comunidades de Castilla-La Mancha: clases y régimen jurídico.",
+    sections: [
+      {
+        heading: "1. Marco Normativo y Clases de Empleados Públicos",
+        content: `<p>El empleo público en Castilla-La Mancha se rige por el <strong>TREBEP (Real Decreto Legislativo 5/2015)</strong> y, en el ámbito autonómico, por la <strong>Ley 4/2011, de 10 de marzo, del Empleo Público de Castilla-La Mancha</strong>. Según el artículo 8, los empleados públicos se clasifican en cuatro categorías:</p>
+        <ul>
+          <li><strong>Funcionarios de carrera:</strong> Vinculados a una Administración Pública por una relación estatutaria regulada por el Derecho Administrativo para el desempeño de servicios profesionales retribuidos de carácter permanente.</li>
+          <li><strong>Funcionarios interinos:</strong> Nombrados por razones expresamente justificadas de necesidad y urgencia cuando se dé alguna de estas circunstancias:
+            <ol>
+              <li>Existencia de plazas vacantes cuando no sea posible su cobertura por funcionarios de carrera (máximo <strong>3 años</strong>).</li>
+              <li>Sustitución transitoria de los titulares.</li>
+              <li>Ejecución de programas de carácter temporal (duración no superior a 3 años, ampliable hasta 12 meses más).</li>
+              <li>Exceso o acumulación de tareas (plazo máximo de <strong>9 meses</strong> dentro de un período de 18 meses).</li>
+            </ol>
+          </li>
+          <li><strong>Personal laboral:</strong> Presta servicios retribuidos por las Administraciones Públicas en virtud de contrato de trabajo formalizado por escrito (fijo, por tiempo indefinido o temporal), rigiéndose por la legislación laboral (VIII Convenio Colectivo de la JCCM) y los preceptos aplicables del TREBEP y Ley 4/2011.</li>
+          <li><strong>Personal eventual:</strong> Realiza exclusivamente funciones expresamente calificadas como de confianza o asesoramiento especial (cese libre y automático cuando cesa la autoridad a la que asesora; no constituye mérito para acceso ni promoción).</li>
+        </ul>`
+      },
+      {
+        heading: "2. Grupos y Subgrupos de Clasificación Profesional (Art. 76 TREBEP / Ley 4/2011)",
+        content: `<table class="data-table">
+          <thead><tr><th>Grupo / Subgrupo</th><th>Titulación Exigida</th><th>Cuerpos en la JCCM</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Grupo A · Subgrupo A1</strong></td><td>Título universitario de <strong>Grado</strong> (o Licenciado/Ingeniero/Arquitecto).</td><td>Cuerpo Superior (Escala Superior de Sistemas y Tecnologías de la Información).</td></tr>
+            <tr><td><strong>Grupo A · Subgrupo A2</strong></td><td>Título universitario de <strong>Grado</strong> (o Diplomado/Ingeniero Técnico).</td><td>Cuerpo Técnico (Escala Técnica de Sistemas e Informática).</td></tr>
+            <tr><td><strong>Grupo B</strong></td><td>Título de <strong>Técnico Superior</strong> (FP Grado Superior).</td><td>Cuerpo de Técnicos Especialistas.</td></tr>
+            <tr><td><strong>Grupo C · Subgrupo C1</strong></td><td>Título de <strong>Bachiller o Técnico</strong> (FP Grado Medio).</td><td><strong>Cuerpo Ejecutivo (Escala Administrativa de Informática)</strong>.</td></tr>
+            <tr><td><strong>Grupo C · Subgrupo C2</strong></td><td>Título de <strong>Graduado en Educación Secundaria Obligatoria (ESO)</strong>.</td><td>Cuerpo Auxiliar.</td></tr>
+            <tr><td><strong>Agrupaciones Profesionales</strong></td><td>Sin requisito de titulación académica previa.</td><td>Ordenanzas, personal subalterno.</td></tr>
+          </tbody>
+        </table>`
+      },
+      {
+        heading: "3. Adquisición y Pérdida de la Condición de Funcionario y Situaciones Administrativas",
+        content: `<ul>
+          <li><strong>Adquisición sucesiva (Art. 62 TREBEP):</strong> 1) Superación del proceso selectivo; 2) Nombramiento por el órgano o autoridad competente publicado en el DOCM; 3) Acto de acatamiento de la Constitución, Estatuto de Autonomía y resto del ordenamiento jurídico; 4) Toma de posesión dentro del plazo establecido.</li>
+          <li><strong>Pérdida de la condición (Art. 63 TREBEP):</strong> Renuncia, pérdida de la nacionalidad (española o de Estado miembro UE), jubilación total del funcionario, sanción disciplinaria de separación del servicio que tuviere carácter firme y pena principal o accesoria de inhabilitación absoluta o especial para cargo público firme.</li>
+          <li><strong>Situaciones administrativas (Arts. 113 y ss. Ley 4/2011):</strong>
+            <ul>
+              <li><em>Servicio activo:</em> Desempeño efectivo de un puesto de la RPT.</li>
+              <li><em>Servicios especiales:</em> Cargos políticos, diputados, senadores, miembros del Gobierno, altos cargos, etc. (con reserva de puesto y cómputo de antigüedad/trienios).</li>
+              <li><em>Servicio en otras Administraciones Públicas:</em> Por transferencia o provisión de puestos (concurso/libre designación).</li>
+              <li><em>Excedencia:</em> Voluntaria por interés particular (exige 5 años previos de servicios efectivos), voluntaria por agrupación familiar, por cuidado de familiares (hasta 3 años, con reserva del mismo puesto durante al menos los 2 primeros años), por razón de violencia de género y excedencia forzosa.</li>
+              <li><em>Suspensión de funciones:</em> Firme (por sentencia o sanción disciplinaria hasta 6 años; si supera 6 meses implica pérdida del puesto) o provisional (durante tramitación de expediente, máx. 6 meses salvo paralización imputable al interesado).</li>
+            </ul>
+          </li>
+        </ul>`
+      },
+      {
+        heading: "4. Derechos, Deberes y Régimen Disciplinario",
+        content: `<ul>
+          <li><strong>Retribuciones (Art. 22 TREBEP):</strong>
+            <ul>
+              <li><em>Básicas:</em> Sueldo (según subgrupo) y trienios (por cada 3 años de servicios).</li>
+              <li><em>Complementarias:</em> Complemento de destino (nivel del puesto: en C1 del nivel 14 al 22), complemento específico (especial dificultad técnica, dedicación, responsabilidad), complemento de productividad y gratificaciones por servicios extraordinarios.</li>
+              <li><em>Pagas extraordinarias:</em> Dos al año (junio y diciembre), por importe cada una de una mensualidad de retribuciones básicas y de la totalidad de las retribuciones complementarias (salvo productividad y gratificaciones).</li>
+            </ul>
+          </li>
+          <li><strong>Prescripción de faltas y sanciones (Art. 97 TREBEP):</strong>
+            <ul>
+              <li>Faltas <strong>muy graves</strong>: prescriben a los <strong>3 años</strong> (sanciones: 3 años).</li>
+              <li>Faltas <strong>graves</strong>: prescriben a los <strong>2 años</strong> (sanciones: 2 años).</li>
+              <li>Faltas <strong>leves</strong>: prescriben a los <strong>6 meses</strong> (sanciones: 1 año).</li>
+            </ul>
+          </li>
+        </ul>`
+      }
+    ],
+    examTips: `<ul>
+      <li><strong>Regla mnemotécnica prescripción disciplinaria (3 - 2 - 6 / 3 - 2 - 1):</strong> Faltas muy graves (3 años), graves (2 años), leves (6 meses). Sanciones muy graves (3 años), graves (2 años), leves (1 año).</li>
+      <li><strong>Interinos por acumulación de tareas:</strong> Máximo 9 meses dentro de un período de 18 meses (ampliado respecto a los antiguos 6 meses).</li>
+      <li><strong>Niveles de complemento de destino del Subgrupo C1:</strong> Mínimo nivel 14 y máximo nivel 22.</li>
+    </ul>`,
+    questions: [
+      {
+        q: "¿Qué titulación exige el artículo 76 del TREBEP para el acceso a los cuerpos o escalas del Subgrupo C1, como la Escala Administrativa de Informática de la JCCM?",
+        options: ["Título de Técnico Superior (FP de Grado Superior)", "Título de Bachiller o Técnico (FP de Grado Medio)", "Título de Graduado en ESO", "Título universitario de Grado"],
+        answer: 1,
+        explanation: "Para el acceso al Subgrupo C1 se exige estar en posesión del título de Bachiller o Técnico. El título de Técnico Superior corresponde al Grupo B."
+      },
+      {
+        q: "¿Cuál es el plazo de prescripción de las faltas disciplinarias graves y de las sanciones impuestas por faltas leves según el TREBEP?",
+        options: ["Faltas graves: 2 años; sanciones leves: 1 año", "Faltas graves: 3 años; sanciones leves: 6 meses", "Faltas graves: 2 años; sanciones leves: 6 meses", "Faltas graves: 1 año; sanciones leves: 1 año"],
+        answer: 0,
+        explanation: "Las faltas muy graves prescriben a los 3 años, las graves a los 2 años y las leves a los 6 meses; las sanciones impuestas por faltas muy graves prescriben a los 3 años, por faltas graves a los 2 años y por faltas leves al año."
+      },
+      {
+        q: "El nombramiento de personal funcionario interino por exceso o acumulación de tareas tiene una duración máxima de:",
+        options: ["6 meses dentro de un período de 12 meses", "9 meses dentro de un período de 18 meses", "12 meses dentro de un período de 24 meses", "3 años improrrogables"],
+        answer: 1,
+        explanation: "El artículo 10.1.d) del TREBEP fija un plazo máximo de nueve meses dentro de un período de dieciocho meses para el nombramiento de interinos por exceso o acumulación de tareas."
+      }
+    ]
+  },
+  {
+    id: "comun-7",
+    block: "comun",
+    num: 7,
+    title: "El Presupuesto de la Junta de Comunidades de Castilla-La Mancha",
+    epigrafe: "El presupuesto de la Junta de Comunidades de Castilla-La Mancha: elaboración, aprobación y ejecución. El control de la actividad financiera en la Administración Regional.",
+    sections: [
+      {
+        heading: "1. Concepto, Principios y Estructura Presupuestaria (TRLHCLM)",
+        content: `<p>La actividad financiera y presupuestaria regional se regula en el <strong>Texto Refundido de la Ley de Hacienda de Castilla-La Mancha (Decreto Legislativo 1/2002, de 19 de noviembre)</strong>:</p>
+        <ul>
+          <li><strong>Concepto y Principios:</strong> Expresión cifrada, conjunta y sistemática de las obligaciones que como máximo pueden reconocer la Junta y sus organismos autónomos, y de los derechos que prevean liquidar durante el correspondiente ejercicio (<strong>año natural</strong>, del 1 de enero al 31 de diciembre). Principios: anualidad, unidad de caja, presupuesto bruto, especialidad (cualitativa, cuantitativa y temporal) y estabilidad presupuestaria.</li>
+          <li><strong>Estructura del Estado de Gastos (Triple clasificación):</strong>
+            <ul>
+              <li><em>Orgánica:</em> Agrupa los créditos por secciones y servicios (quién gasta: Cortes, Presidencia, cada Consejería...).</li>
+              <li><em>Funcional o por Programas:</em> Agrupa los créditos según los objetivos a conseguir (para qué se gasta).</li>
+              <li><em>Económica:</em> Separa operaciones corrientes (Cap. 1 Gastos de personal, Cap. 2 Gastos corrientes en bienes y servicios, Cap. 3 Gastos financieros, Cap. 4 Transferencias corrientes), Fondo de Contingencia (Cap. 5), operaciones de capital (Cap. 6 Inversiones reales, Cap. 7 Transferencias de capital) y operaciones financieras (Cap. 8 Activos financieros, Cap. 9 Pasivos financieros).</li>
+            </ul>
+          </li>
+        </ul>`
+      },
+      {
+        heading: "2. Elaboración, Aprobación y Prórroga Presupuestaria",
+        content: `<ol>
+          <li><strong>Elaboración:</strong> Corresponde a la <strong>Consejería competente en materia de Hacienda</strong> (Consejería de Hacienda, Administraciones Públicas y Transformación Digital), a partir de los anteproyectos remitidos por las distintas Consejerías y órganos con dotación diferenciada antes del <strong>1 de septiembre</strong> (o fecha fijada por Orden). El proyecto de Ley de Presupuestos es aprobado por el <strong>Consejo de Gobierno</strong>.</li>
+          <li><strong>Remisión y Aprobación:</strong> El Consejo de Gobierno debe remitir el Proyecto de Ley de Presupuestos a las <strong>Cortes de Castilla-La Mancha antes del 1 de octubre</strong> de cada año (al menos 3 meses antes de la expiración de los del año anterior según el art. 51 del Estatuto de Autonomía).</li>
+          <li><strong>Prórroga automática:</strong> Si la Ley de Presupuestos Generales de la JCCM no fuera aprobada antes del primer día del ejercicio económico correspondiente, se considerarán <strong>automáticamente prorrogados</strong> los del ejercicio anterior hasta la aprobación y publicación de los nuevos en el DOCM (la prórroga no afecta a créditos para servicios o programas que deban terminar en el ejercicio anterior).</li>
+        </ol>`
+      },
+      {
+        heading: "3. Fases de Ejecución del Presupuesto de Gastos (A - D - O - K - P)",
+        content: `<table class="data-table">
+          <thead><tr><th>Fase</th><th>Sigla</th><th>Significado Jurídico-Contable</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Autorización del gasto</strong></td><td><strong>A</strong></td><td>Acto por el cual se acuerda la realización de un gasto determinado por una cuantía cierta o aproximada, reservando a tal fin la totalidad o parte de un crédito presupuestario. No implica relación con terceros externos.</td></tr>
+            <tr><td><strong>Disposición o Compromiso</strong></td><td><strong>D</strong></td><td>Acto por el cual se acuerda, tras el cumplimiento de los trámites legales, la realización de gastos previamente autorizados por un importe exactamente determinado. <strong>Vincula jurídicamente a la Administración con un tercero</strong> (ej. adjudicación de contrato).</td></tr>
+            <tr><td><strong>Reconocimiento de la obligación</strong></td><td><strong>O</strong></td><td>Acto mediante el cual se declara la existencia de un crédito exigible contra la Hacienda Pública Regional derivado de un gasto autorizado y comprometido, previa acreditación documental de la realización de la prestación (regla del <em>servicio hecho</em>).</td></tr>
+            <tr><td><strong>Ordenación del pago</strong></td><td><strong>K</strong></td><td>Operación por la que el Ordenador General de Pagos (titular de la Consejería de Hacienda) expide la correspondiente orden contra la Tesorería Regional.</td></tr>
+            <tr><td><strong>Pago material</strong></td><td><strong>P</strong></td><td>Salida efectiva de fondos de la Tesorería de la Junta de Comunidades para cancelar la obligación.</td></tr>
+          </tbody>
+        </table>`
+      },
+      {
+        heading: "4. El Control de la Actividad Financiera en la Administración Regional",
+        content: `<ul>
+          <li><strong>Control Interno (Intervención General de la JCCM):</strong> Ejerce el control con plena autonomía respecto de las autoridades y entidades cuya gestión fiscalice, mediante dos modalidades:
+            <ul>
+              <li><em>Función interventora:</em> Control previo de legalidad de todos los actos, documentos y expedientes susceptibles de producir derechos y obligaciones de contenido económico (fiscalización previa, intervención del reconocimiento de obligaciones, intervención formal y material del pago).</li>
+              <li><em>Control financiero (permanente y auditoría pública):</em> Comprobación posterior de que la gestión económico-financiera se ajusta a los principios de legalidad, economía, eficacia y eficiencia.</li>
+            </ul>
+          </li>
+          <li><strong>Control Externo:</strong> Corresponde al <strong>Tribunal de Cuentas</strong> (art. 136 CE y art. 52 Estatuto de Autonomía), sin perjuicio de las competencias de fiscalización de las Cortes de Castilla-La Mancha mediante el examen y aprobación de la Cuenta General de la Región.</li>
+        </ul>`
+      }
+    ],
+    examTips: `<ul>
+      <li><strong>Fecha límite de remisión a Cortes:</strong> Antes del <strong>1 de octubre</strong> (art. 51.2 Estatuto de Autonomía de CLM).</li>
+      <li><strong>Capítulos de gastos más preguntados:</strong> Cap. 1 (Personal), Cap. 2 (Bienes corrientes y servicios), Cap. 6 (Inversiones reales —aquí va la compra de hardware y licencias de software—).</li>
+      <li><strong>Fases del gasto:</strong> A (Autorización) -> D (Disposición/Compromiso) -> O (Reconocimiento de la Obligación) -> K (Ordenación del pago) -> P (Pago material).</li>
+    </ul>`,
+    questions: [
+      {
+        q: "¿Antes de qué fecha debe remitir el Consejo de Gobierno el Proyecto de Ley de Presupuestos Generales de Castilla-La Mancha a las Cortes regionales?",
+        options: ["Antes del 1 de septiembre", "Antes del 1 de octubre", "Antes del 1 de noviembre", "Antes del 15 de diciembre"],
+        answer: 1,
+        explanation: "El artículo 51.2 del Estatuto de Autonomía de Castilla-La Mancha establece que el Proyecto de Presupuestos será presentado a las Cortes regionales antes del 1 de octubre de cada año."
+      },
+      {
+        q: "En la ejecución del presupuesto de gastos de la JCCM, ¿en qué fase se produce la vinculación jurídica de la Administración con un tercero por un importe exactamente determinado?",
+        options: ["Autorización del gasto (Fase A)", "Disposición o compromiso del gasto (Fase D)", "Reconocimiento de la obligación (Fase O)", "Ordenación del pago (Fase K)"],
+        answer: 1,
+        explanation: "La disposición o compromiso (Fase D) es el acto con relevancia jurídica frente a terceros que vincula a la Hacienda Pública Regional a la realización del gasto por una cuantía exactamente determinada."
+      },
+      {
+        q: "¿Dentro de qué capítulo de la clasificación económica del presupuesto de gastos se imputan las inversiones reales (como la adquisición de servidores o infraestructuras TIC)?",
+        options: ["Capítulo 2", "Capítulo 4", "Capítulo 6", "Capítulo 8"],
+        answer: 2,
+        explanation: "El Capítulo 6 corresponde a las Inversiones reales (operaciones de capital), mientras que el Capítulo 2 recoge los gastos corrientes en bienes y servicios."
+      }
+    ]
+  },
+  {
+    id: "comun-8",
+    block: "comun",
+    num: 8,
+    title: "La Igualdad Efectiva de Mujeres y Hombres y Políticas Públicas de Igualdad",
+    epigrafe: "La igualdad efectiva de mujeres y hombres. Políticas públicas de igualdad.",
+    sections: [
+      {
+        heading: "1. Marco Normativo Estatal y Autonómico",
+        content: `<ul>
+          <li><strong>Constitución Española (Arts. 14 y 9.2):</strong> Igualdad formal ante la ley sin discriminación por razón de sexo (art. 14) y mandato a los poderes públicos de promover las condiciones para que la igualdad sea real y efectiva (art. 9.2).</li>
+          <li><strong>Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres (LOIEMH):</strong> Norma estatal básica de referencia.</li>
+          <li><strong>Ley 12/2010, de 18 de noviembre, de Igualdad entre Mujeres y Hombres de Castilla-La Mancha:</strong> Norma autonómica que regula el principio de transversalidad, los planes estratégicos, el Instituto de la Mujer de CLM y las medidas en la Administración regional.</li>
+          <li><strong>Ley 4/2018, de 8 de octubre, para una Sociedad Libre de Violencia de Género en Castilla-La Mancha.</strong></li>
+        </ul>`
+      },
+      {
+        heading: "2. Conceptos Jurídicos Fundamentales (LO 3/2007 y Ley 12/2010 CLM)",
+        content: `<ul>
+          <li><strong>Principio de igualdad de trato:</strong> Ausencia de toda discriminación, directa o indirecta, por razón de sexo y, especialmente, las derivadas de la maternidad, la asunción de obligaciones familiares y el estado civil.</li>
+          <li><strong>Discriminación directa:</strong> Situación en que se encuentra una persona que sea, haya sido o pudiera ser tratada, en atención a su sexo, de manera menos favorable que otra en situación comparable (todo trato desfavorable relacionado con el embarazo o la maternidad constituye discriminación directa).</li>
+          <li><strong>Discriminación indirecta:</strong> Situación en que una disposición, criterio o práctica aparentemente neutros pone a personas de un sexo en desventaja particular con respecto a personas del otro, salvo que pueda justificarse objetivamente con una finalidad legítima y los medios sean adecuados y necesarios.</li>
+          <li><strong>Acoso sexual:</strong> Cualquier comportamiento, verbal o físico, de naturaleza sexual que tenga el propósito o produzca el efecto de atentar contra la dignidad de una persona, en particular cuando se crea un entorno intimidatorio, degradante u ofensivo.</li>
+          <li><strong>Acoso por razón de sexo:</strong> Cualquier comportamiento realizado en función del sexo de una persona, con el propósito o el efecto de atentar contra su dignidad y de crear un entorno intimidatorio, degradante u ofensivo.</li>
+          <li><strong>Acciones positivas (Art. 11 LO 3/2007):</strong> Medidas específicas en favor de las mujeres para corregir situaciones patentes de desigualdad de hecho respecto de los hombres; serán razonables y proporcionadas en relación con el objetivo perseguido en cada caso.</li>
+          <li><strong>Transversalidad de género (Mainstreaming):</strong> Integración activa de la perspectiva de género en la elaboración, ejecución y seguimiento de todas las políticas y actuaciones de las Administraciones Públicas.</li>
+          <li><strong>Presencia o composición equilibrada:</strong> Presencia de mujeres y hombres de forma que, en el conjunto a que se refiera, las personas de cada sexo <strong>no superen el 60% ni sean menos del 40%</strong>.</li>
+        </ul>`
+      },
+      {
+        heading: "3. Políticas Públicas de Igualdad en Castilla-La Mancha",
+        content: `<ul>
+          <li><strong>Instituto de la Mujer de Castilla-La Mancha:</strong> Organismo autónomo adscrito a la Consejería de Igualdad encargado de impulsar, coordinar y evaluar las políticas de igualdad de género en la Región.</li>
+          <li><strong>Informe de Impacto de Género:</strong> Todos los proyectos de disposiciones de carácter general (anteproyectos de ley y proyectos de reglamento) y los planes de especial relevancia económica, social, cultural y artística que se sometan a aprobación del Consejo de Gobierno deberán incorporar un <strong>informe sobre su impacto por razón de género</strong>.</li>
+          <li><strong>Plan Estratégico para la Igualdad de Oportunidades entre Mujeres y Hombres de CLM:</strong> Instrumento marco aprobado por el Consejo de Gobierno para establecer objetivos y medidas transversales en todos los departamentos.</li>
+          <li><strong>Planes de Igualdad en las empresas y en la JCCM:</strong> Obligatorios para las empresas de <strong>50 o más personas trabajadoras</strong> (tras el RD-ley 6/2019). En la Administración de la JCCM existe el Plan para la Igualdad entre empleadas y empleados públicos de la Administración de la JCCM.</li>
+          <li><strong>Carga de la prueba (Art. 13 LO 3/2007):</strong> En aquellos procedimientos en que las alegaciones de la parte actora se fundamenten en actuaciones discriminatorias por razón de sexo, corresponderá a la <strong>persona demandada probar la ausencia de discriminación</strong> en las medidas adoptadas y su proporcionalidad (no aplicable en procesos penales).</li>
+        </ul>`
+      }
+    ],
+    examTips: `<ul>
+      <li><strong>Porcentaje de composición equilibrada:</strong> Ni más del <strong>60%</strong> ni menos del <strong>40%</strong> de personas de cada sexo (Disposición Adicional Primera LO 3/2007).</li>
+      <li><strong>Inversión de la carga de la prueba:</strong> Corresponde a la parte demandada probar que no hubo discriminación, EXCEPTO en los procesos penales (donde rige la presunción de inocencia).</li>
+      <li><strong>Empresas obligadas a tener Plan de Igualdad:</strong> A partir de <strong>50 trabajadores</strong>.</li>
+    </ul>`,
+    questions: [
+      {
+        q: "Según la Ley Orgánica 3/2007, ¿qué se entiende por presencia o composición equilibrada entre mujeres y hombres?",
+        options: ["Exactamente el 50% de cada sexo", "Que las personas de cada sexo no superen el 60% ni sean menos del 40%", "Que las personas de cada sexo no superen el 70% ni sean menos del 30%", "Que al menos un 33% pertenezca al sexo menos representado"],
+        answer: 1,
+        explanation: "La Disposición Adicional Primera de la LO 3/2007 define la composición equilibrada como aquella en la que las personas de cada sexo no superen el sesenta por ciento ni sean menos del cuarenta por ciento."
+      },
+      {
+        q: "¿En qué tipo de procesos judiciales NO se aplica la inversión de la carga de la prueba prevista en el artículo 13 de la Ley Orgánica 3/2007 ante indicios de discriminación por razón de sexo?",
+        options: ["En los procesos laborales", "En los procesos contencioso-administrativos", "En los procesos penales", "En los procesos civiles"],
+        answer: 2,
+        explanation: "El artículo 13.2 de la LO 3/2007 excluye expresamente los procesos penales de la regla de inversión de la carga de la prueba."
+      },
+      {
+        q: "Según la Ley 12/2010 de Igualdad entre Mujeres y Hombres de Castilla-La Mancha, ¿qué proyectos normativos deben incorporar un informe sobre su impacto por razón de género?",
+        options: ["Únicamente las leyes aprobadas por las Cortes regionales", "Todos los proyectos de disposiciones de carácter general y planes de especial relevancia económica, social, cultural y artística sometidos al Consejo de Gobierno", "Solo las normas dictadas por la Consejería de Igualdad", "Únicamente las convocatorias de subvenciones superiores a 100.000 euros"],
+        answer: 1,
+        explanation: "El artículo 6.3 de la Ley 12/2010 exige informe de impacto de género en todos los proyectos de disposiciones de carácter general y planes de especial relevancia sometidos a aprobación del Consejo de Gobierno."
+      }
+    ]
+  },
+  {
+    id: "comun-9",
+    block: "comun",
+    num: 9,
+    title: "Transparencia, Acceso a la Información Pública y Participación en CLM",
+    epigrafe: "La transparencia en la Administración de la Junta de Comunidades de Castilla-La Mancha: publicidad activa y derecho de acceso a la información pública. Ley de Participación de Castilla la Mancha: Disposiciones Generales.",
+    sections: [
+      {
+        heading: "1. Marco Legal: Ley 4/2016 de Transparencia y Buen Gobierno de CLM",
+        content: `<p>En Castilla-La Mancha rige la <strong>Ley 4/2016, de 15 de diciembre, de Transparencia y Buen Gobierno de Castilla-La Mancha</strong> (en desarrollo de la Ley estatal 19/2013). Se articula en dos grandes pilares: <strong>Publicidad Activa</strong> y <strong>Derecho de Acceso a la Información Pública</strong>.</p>`
+      },
+      {
+        heading: "2. Publicidad Activa (Portal de Transparencia de CLM)",
+        content: `<p>Consiste en la obligación de la Administración regional y de su sector público de publicar de forma periódica, actualizada, veraz, objetiva y accesible (preferentemente en formatos abiertos y reutilizables) la información relevante para garantizar la transparencia de su actividad:</p>
+        <ul>
+          <li><strong>Información institucional, organizativa y de planificación:</strong> Funciones, normativa aplicable, estructura organizativa (organigramas actualizados), perfil y trayectoria de altos cargos, planes y programas anuales y plurianuales.</li>
+          <li><strong>Información de relevancia jurídica:</strong> Anteproyectos de ley y proyectos de reglamentos cuando se soliciten dictámenes, memorias e informes de los expedientes de elaboración normativa.</li>
+          <li><strong>Información económica, presupuestaria y estadística:</strong> Contratos (objeto, duración, importe, procedimiento, adjudicatario y modificaciones), convenios suscritos, encomiendas de gestión, subvenciones y ayudas públicas concedidas, presupuestos, cuentas anuales, retribuciones de altos cargos y resoluciones de autorización de compatibilidad.</li>
+        </ul>`
+      },
+      {
+        heading: "3. Derecho de Acceso a la Información Pública (Arts. 23 a 35 Ley 4/2016)",
+        content: `<ul>
+          <li><strong>Titularidad:</strong> Todas las personas tienen derecho a acceder a la información pública (contenidos o documentos, cualquiera que sea su formato o soporte, que obren en poder de los sujetos obligados y hayan sido elaborados o adquiridos en el ejercicio de sus funciones) <strong>sin necesidad de motivar la solicitud</strong>.</li>
+          <li><strong>Límites al derecho de acceso (Art. 14 Ley 19/2013 / Art. 25 Ley 4/2016):</strong> Seguridad nacional, defensa, relaciones exteriores, seguridad pública, prevención/investigación/sanción de ilícitos penales o administrativos, igualdad de las partes en procesos judiciales, funciones administrativas de vigilancia/inspección/control, intereses económicos y comerciales, secreto profesional y propiedad intelectual/industrial, garantía de confidencialidad y protección del medio ambiente.</li>
+          <li><strong>Protección de datos personales (Art. 15 Ley 19/2013):</strong> Si la información contiene datos especialmente protegidos (ideología, afiliación sindical, religión, creencias, origen racial, salud o vida sexual), el acceso solo se autoriza con consentimiento expreso y por escrito del afectado (salvo que este los hubiera hecho manifiestamente públicos con anterioridad).</li>
+          <li><strong>Procedimiento y Plazos en CLM (Ley 4/2016):</strong>
+            <ul>
+              <li><em>Plazo máximo para resolver y notificar:</em> <strong>1 mes</strong> desde la recepción de la solicitud por el órgano competente para resolver (ampliable por otro mes en caso de volumen o complejidad).</li>
+              <li><em>Sentido del silencio administrativo:</em> En Castilla-La Mancha (a diferencia de la ley estatal donde es negativo), el artículo 32.3 de la Ley 4/2016 establece que transcurrido el plazo máximo sin resolución expresa, la solicitud se entenderá <strong>ESTIMADA (silencio positivo)</strong>, salvo en los supuestos en que una norma con rango de ley establezca lo contrario o se vulneren límites legales.</li>
+              <li><em>Reclamación potestativa:</em> Ante el <strong>Consejo Regional de Transparencia y Buen Gobierno de Castilla-La Mancha</strong> en el plazo de <strong>1 mes</strong> (se resuelve en 3 meses; silencio negativo).</li>
+            </ul>
+          </li>
+        </ul>`
+      },
+      {
+        heading: "4. Ley 8/2019, de 13 de diciembre, de Participación de Castilla-La Mancha (Disposiciones Generales)",
+        content: `<ul>
+          <li><strong>Objeto (Art. 1):</strong> Regular el derecho de participación ciudadana en los asuntos públicos de Castilla-La Mancha, directamente o a través de las entidades ciudadanas, fomentando la cultura participativa en la elaboración, ejecución y evaluación de las políticas públicas.</li>
+          <li><strong>Ámbito de aplicación (Art. 2):</strong> Administración de la Junta de Comunidades de Castilla-La Mancha y sus organismos autónomos y entidades públicas vinculadas o dependientes.</li>
+          <li><strong>Principios rectores (Art. 4):</strong> Universalidad, igualdad y no discriminación, transparencia y rendición de cuentas, accesibilidad universal, transversalidad, buena fe y eficacia.</li>
+          <li><strong>Sujetos del derecho (Art. 5):</strong> Cualquier persona física que ostente la condición política de ciudadano de Castilla-La Mancha (y menores a partir de 16 años en los procesos que se determinen), así como las entidades de participación ciudadana inscritas en el Registro correspondiente.</li>
+        </ul>`
+      }
+    ],
+    examTips: `<ul>
+      <li><strong>Diferencia clave entre Ley Estatal 19/2013 y Ley CLM 4/2016:</strong> En la Ley estatal el silencio en acceso a información pública es <em>negativo</em>; en la <strong>Ley 4/2016 de Castilla-La Mancha el silencio es POSITIVO (estimatorio)</strong> (art. 32.3).</li>
+      <li><strong>Motivación de la solicitud:</strong> El solicitante NO está obligado a motivar su solicitud de acceso a la información pública (aunque puede exponer los motivos si lo desea).</li>
+    </ul>`,
+    questions: [
+      {
+        q: "Según la Ley 4/2016 de Transparencia y Buen Gobierno de Castilla-La Mancha, ¿cuál es el sentido del silencio administrativo si transcurre el plazo de un mes sin que se haya notificado resolución expresa a una solicitud de acceso a la información pública?",
+        options: ["Desestimatorio (silencio negativo)", "Estimatorio (silencio positivo), salvo las excepciones previstas por ley", "Caducidad automática del procedimiento", "Inadmisión a trámite"],
+        answer: 1,
+        explanation: "El artículo 32.3 de la Ley 4/2016 de Castilla-La Mancha establece el silencio positivo (estimatorio) como regla general en las solicitudes de acceso a la información pública, mejorando la regulación básica estatal."
+      },
+      {
+        q: "Para ejercer el derecho de acceso a la información pública regulado en la Ley 4/2016, el solicitante:",
+        options: ["Debe acreditar la condición de interesado directo en un expediente administrativo", "No está obligado a motivar su solicitud de acceso", "Debe abonar previamente una tasa administrativa", "Debe contar con firma electrónica reconocida obligatoriamente"],
+        answer: 1,
+        explanation: "El derecho de acceso corresponde a todas las personas y el solicitante no está obligado a motivar su solicitud (art. 27.3 Ley 4/2016)."
+      },
+      {
+        q: "¿Cuál es el órgano competente en Castilla-La Mancha para conocer de las reclamaciones potestativas frente a las resoluciones en materia de acceso a la información pública?",
+        options: ["El Consejo Consultivo de Castilla-La Mancha", "El Consejo Regional de Transparencia y Buen Gobierno de Castilla-La Mancha", "La Sindicatura de Cuentas", "El Defensor del Pueblo"],
+        answer: 1,
+        explanation: "Las reclamaciones potestativas previas a la vía contencioso-administrativa se presentan ante el Consejo Regional de Transparencia y Buen Gobierno de Castilla-La Mancha en el plazo de un mes."
+      }
+    ]
+  },
+  {
+    id: "comun-10",
+    block: "comun",
+    num: 10,
+    title: "Seguridad de la Información y Protección de Datos Personales (RGPD y LOPDGDD)",
+    epigrafe: "Conceptos básicos de Seguridad de la Información. La protección de datos: principios y derechos de los ciudadanos.",
+    sections: [
+      {
+        heading: "1. Conceptos Básicos de Seguridad de la Información (Tríada CIA + ENS)",
+        content: `<p>La seguridad de la información persigue preservar las dimensiones esenciales de los activos de información (recogidas en el <strong>Esquema Nacional de Seguridad, RD 311/2022</strong>):</p>
+        <ul>
+          <li><strong>Confidencialidad:</strong> Garantía de que la información no se pone a disposición ni se revela a individuos, entidades o procesos no autorizados.</li>
+          <li><strong>Integridad:</strong> Exactitud y completitud de la información y de los métodos de procesamiento (protección frente a alteración o destrucción no autorizada).</li>
+          <li><strong>Disponibilidad:</strong> Propiedad de que la información y los sistemas sean accesibles y utilizables cuando lo requiera una entidad autorizada.</li>
+          <li><strong>Autenticidad:</strong> Propiedad de que una entidad es quien dice ser o bien que garantiza la fuente de la que proceden los datos.</li>
+          <li><strong>Trazabilidad:</strong> Propiedad de que las actuaciones de una entidad pueden ser imputadas exclusivamente a dicha entidad (auditoría y logs).</li>
+        </ul>`
+      },
+      {
+        heading: "2. Normativa y Principios del Tratamiento de Datos (Art. 5 RGPD / LOPDGDD)",
+        content: `<p>Regulada por el <strong>Reglamento (UE) 2016/679 (RGPD)</strong> y la <strong>Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD)</strong>. Los <strong>7 principios</strong> del artículo 5 del RGPD son:</p>
+        <ol>
+          <li><strong>Licitud, lealtad y transparencia:</strong> El tratamiento debe apoyarse en una de las 6 bases jurídicas del art. 6 (consentimiento, ejecución de contrato, obligación legal, intereses vitales, misión en interés público/poderes públicos, o interés legítimo —este último no aplicable a Administraciones Públicas en el ejercicio de sus funciones—).</li>
+          <li><strong>Limitación de la finalidad:</strong> Recogidos con fines determinados, explícitos y legítimos, y no tratados ulteriormente de manera incompatible.</li>
+          <li><strong>Minimización de datos:</strong> Adecuados, pertinentes y limitados a lo necesario en relación con los fines.</li>
+          <li><strong>Exactitud:</strong> Exactos y, si fuera necesario, actualizados.</li>
+          <li><strong>Limitación del plazo de conservación:</strong> Mantenidos de forma que se permita la identificación de los interesados durante no más tiempo del necesario.</li>
+          <li><strong>Integridad y confidencialidad:</strong> Seguridad adecuada mediante medidas técnicas u organizativas apropiadas.</li>
+          <li><strong>Responsabilidad proactiva (Accountability):</strong> El responsable del tratamiento será responsable del cumplimiento de los principios anteriores y <strong>capaz de demostrarlo</strong>.</li>
+        </ol>`
+      },
+      {
+        heading: "3. Derechos de los Ciudadanos (Derechos ARSOPOL, Arts. 15 a 22 RGPD)",
+        content: `<table class="data-table">
+          <thead><tr><th>Derecho</th><th>Contenido Esencial</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Acceso (Art. 15)</strong></td><td>Obtener confirmación de si se están tratando o no datos personales que le conciernen y acceder a ellos (fines, categorías, destinatarios, plazo de conservación).</td></tr>
+            <tr><td><strong>Rectificación (Art. 16)</strong></td><td>Obtener sin dilación indebida la rectificación de los datos personales inexactos o que se completen los incompletos.</td></tr>
+            <tr><td><strong>Supresión / Olvido (Art. 17)</strong></td><td>Obtener la supresión de los datos cuando ya no sean necesarios, se retire el consentimiento, haya oposición o se hayan tratado ilícitamente.</td></tr>
+            <tr><td><strong>Limitación del tratamiento (Art. 18)</strong></td><td>Marcar los datos conservados con el fin de limitar su tratamiento futuro (ej. mientras se verifica su exactitud o durante una reclamación).</td></tr>
+            <tr><td><strong>Portabilidad (Art. 20)</strong></td><td>Recibir los datos personales que haya facilitado en un <strong>formato estructurado, de uso común y lectura mecánica</strong>, y transmitirlos a otro responsable (solo cuando el tratamiento se base en consentimiento o contrato y se efectúe por medios automatizados).</td></tr>
+            <tr><td><strong>Oposición (Art. 21)</strong></td><td>Oponerse en cualquier momento, por motivos relacionados con su situación particular, al tratamiento basado en interés público o interés legítimo (incluida la elaboración de perfiles).</td></tr>
+            <tr><td><strong>No ser objeto de decisiones individuales automatizadas (Art. 22)</strong></td><td>Derecho a no ser objeto de una decisión basada únicamente en el tratamiento automatizado, incluida la elaboración de perfiles, que produzca efectos jurídicos en él o le afecte significativamente.</td></tr>
+          </tbody>
+        </table>`
+      },
+      {
+        heading: "4. Plazos, Brechas de Seguridad y Delegado de Protección de Datos (DPD)",
+        content: `<ul>
+          <li><strong>Plazo para responder solicitudes de derechos (Art. 12.3 RGPD):</strong> <strong>1 mes</strong> a partir de la recepción de la solicitud (prorrogable otros 2 meses en caso de complejidad o número de solicitudes, informando dentro del primer mes).</li>
+          <li><strong>Edad del consentimiento en España (Art. 7 LOPDGDD):</strong> A partir de los <strong>14 años</strong> (en el RGPD el marco general europeo es 16 años, pero permite a los Estados bajarlo hasta los 13; España lo fijó en 14).</li>
+          <li><strong>Notificación de brechas de seguridad (Art. 33 RGPD):</strong> El responsable debe notificarla a la autoridad de control competente (<strong>AEPD</strong>) sin dilación indebida y, de ser posible, a más tardar <strong>72 horas</strong> después de que haya tenido constancia de ella.</li>
+          <li><strong>Delegado de Protección de Datos (DPD / DPO):</strong> Obligatorio en todas las <strong>Autoridades y Organismos Públicos</strong> (incluida la JCCM), en tratamientos a gran escala de datos especiales y en observación habitual y sistemática a gran escala.</li>
+        </ul>`
+      }
+    ],
+    examTips: `<ul>
+      <li><strong>Plazo de brechas de seguridad:</strong> Máximo <strong>72 horas</strong> para notificar a la AEPD.</li>
+      <li><strong>Edad mínima en España (LOPDGDD):</strong> <strong>14 años</strong> (no 16, que es el techo del RGPD si el país no legisla).</li>
+      <li><strong>Portabilidad en la Administración Pública:</strong> No procede como regla general cuando el tratamiento se basa en el cumplimiento de una misión realizada en interés público o ejercicio de poderes públicos (art. 20.3 RGPD).</li>
+    </ul>`,
+    questions: [
+      {
+        q: "Según el artículo 33 del RGPD, ¿en qué plazo máximo debe notificar el responsable del tratamiento una violación de la seguridad de los datos personales a la autoridad de control (AEPD)?",
+        options: ["24 horas", "48 horas", "72 horas", "10 días naturales"],
+        answer: 2,
+        explanation: "El artículo 33.1 del RGPD exige notificar la violación de seguridad sin dilación indebida y, de ser posible, a más tardar 72 horas después de que haya tenido constancia de ella."
+      },
+      {
+        q: "En España, conforme al artículo 7 de la LOPDGDD (LO 3/2018), el tratamiento de los datos personales de un menor de edad únicamente podrá fundarse en su consentimiento cuando sea mayor de:",
+        options: ["13 años", "14 años", "16 años", "18 años"],
+        answer: 1,
+        explanation: "Aunque el RGPD establece 16 años por defecto, permite a los Estados miembros rebajar esa edad hasta los 13 años; España la fijó en 14 años en el artículo 7 de la LOPDGDD."
+      },
+      {
+        q: "¿Qué principio del artículo 5 del RGPD exige que el responsable del tratamiento sea capaz de demostrar el cumplimiento de todos los demás principios de protección de datos?",
+        options: ["Minimización de datos", "Limitación de la finalidad", "Responsabilidad proactiva (Accountability)", "Exactitud"],
+        answer: 2,
+        explanation: "El artículo 5.2 del RGPD consagra el principio de responsabilidad proactiva: el responsable será responsable del cumplimiento del apartado 1 y capaz de demostrarlo."
+      }
+    ]
+  }
+];
