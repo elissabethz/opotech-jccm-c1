@@ -50,7 +50,6 @@
       line-height: 1.6;
       padding-bottom: 60px;
     }
-    /* NAVBAR */
     header {
       position: sticky; top: 0; z-index: 50;
       background: var(--surface);
@@ -97,7 +96,6 @@
     .view.active { display: block; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* HERO */
     .hero {
       background: linear-gradient(135deg, #3730a3, #4f46e5, #6d28d9);
       color: #fff; border-radius: 22px; padding: 28px;
@@ -119,7 +117,6 @@
       cursor: pointer; text-align: center; text-decoration: none;
     }
 
-    /* STATS GRID */
     .stats-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px; margin-bottom: 24px;
@@ -133,7 +130,6 @@
     .progress-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 8px; }
     .progress-fill { height: 100%; background: var(--primary); transition: width 0.3s; }
 
-    /* TEMARIO LAYOUT */
     .temario-layout { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
     @media (max-width: 900px) { .temario-layout { grid-template-columns: 1fr; } }
     .topic-sidebar {
@@ -165,7 +161,6 @@
     .st-estudio { background: var(--warning-soft); color: var(--warning); }
     .st-dominado { background: var(--success-soft); color: var(--success); }
 
-    /* TOPIC READER */
     .reader-header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
     .status-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
     .st-btn {
@@ -195,7 +190,6 @@
     .data-table th, .data-table td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
     .data-table th { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
 
-    /* NOTES & MINI-QUIZ */
     .notes-area {
       width: 100%; min-height: 110px; padding: 12px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
@@ -218,7 +212,6 @@
     .q-opt.wrong { background: var(--danger-soft); border-color: var(--danger); }
     .q-exp { margin-top: 10px; font-size: 13px; color: var(--muted); background: var(--surface); padding: 10px; border-radius: 8px; display: none; }
 
-    /* MODAL */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
       display: none; place-items: center; z-index: 100; padding: 16px;
@@ -267,7 +260,7 @@
       <div>
         <span class="pill-oep" style="background:rgba(255,255,255,0.2);color:#fff;">Junta de Comunidades de Castilla-La Mancha · Subgrupo C1</span>
         <h2>Temario Completo Desarrollado · Informática C1</h2>
-        <p>Estudia los 37 temas oficiales desarrollados por epígrafes (10 comunes de legislación + 27 específicos de informática), guarda tus esquemas en la nube y entrena con tests con penalización oficial.</p>
+        <p>Estudia los 37 temas oficiales desarrollados por epígrafes, guarda tus esquemas en la nube y entrena tema a tema o por simulacros completos con penalización oficial.</p>
         <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
           <a class="btn-glass" href="https://empleopublico.castillalamancha.es/" target="_blank">Portal Empleo Público JCCM ↗</a>
           <a class="btn-glass" href="https://empleopublico.castillalamancha.es/system/files/ficheros/temario_c1_escala_administrativa_de_informatica-l.pdf" target="_blank">PDF Programa DOCM ↗</a>
@@ -275,7 +268,7 @@
       </div>
       <div class="hero-actions">
         <button class="btn-white" onclick="switchView('temario')">📖 Empezar a estudiar temario</button>
-        <button class="btn-glass" onclick="switchView('test')">📝 Hacer simulacro de examen</button>
+        <button class="btn-glass" onclick="switchView('test')">📝 Hacer test / simulacro</button>
       </div>
     </div>
 
@@ -297,14 +290,14 @@
         <div class="progress-bar"><div class="progress-fill" id="barEsp" style="width:0%;background:var(--success)"></div></div>
       </div>
       <div class="card">
-        <div class="stat-label">Simulacros y Fallos</div>
+        <div class="stat-label">Simulacros y Banco Test</div>
         <div class="stat-val" id="statTests">0 tests</div>
         <div style="font-size:13px;color:var(--muted)" id="statFallos">0 preguntas en saco de fallos</div>
       </div>
     </div>
 
     <div class="card" id="modulesStatusCard">
-      <h3 style="margin-bottom:8px;">Estado de carga del Temario Desarrollado</h3>
+      <h3 style="margin-bottom:8px;">Estado de carga del Temario y Banco de Preguntas</h3>
       <p style="font-size:14px;color:var(--muted);" id="modulesStatusText">Comprobando módulos cargados...</p>
     </div>
   </section>
@@ -331,23 +324,24 @@
   <!-- VISTA SIMULADOR TEST -->
   <section class="view" id="view-test">
     <div class="card" id="testConfigCard">
-      <h2 style="margin-bottom:8px;">Simulador de Examen Tipo Test · JCCM C1</h2>
-      <p style="color:var(--muted);font-size:14px;margin-bottom:18px;">Entrena con preguntas extraídas directamente de los temas desarrollados y con la penalización real de la convocatoria.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px;">
+      <h2 style="margin-bottom:8px;">Simulador de Examen y Repaso por Tema · JCCM C1</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:18px;">Entrena tema por tema tras estudiar cada epígrafe o lanza simulacros generales con penalización oficial.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px;">
         <div>
-          <label style="font-size:13px;font-weight:700;">Bloque de preguntas</label>
+          <label style="font-size:13px;font-weight:700;">Tema o Bloque a evaluar</label>
           <select class="input-field" id="testScope">
-            <option value="all">Todos los temas disponibles</option>
-            <option value="comun">Solo Parte Común (Legislación)</option>
-            <option value="esp">Solo Parte Específica (Informática)</option>
-            <option value="failed">Repaso de preguntas falladas</option>
+            <option value="all">Todos los temas disponibles (Mezcla)</option>
+            <option value="comun">Bloque Completo: Parte Común (Temas 1-10)</option>
+            <option value="esp">Bloque Completo: Parte Específica (Temas 1-27)</option>
+            <option value="failed">⚠️ Repaso de preguntas falladas</option>
           </select>
         </div>
         <div>
           <label style="font-size:13px;font-weight:700;">Número de preguntas</label>
           <select class="input-field" id="testCount">
-            <option value="10">10 preguntas (Test rápido)</option>
-            <option value="20" selected>20 preguntas (Entrenamiento)</option>
+            <option value="10">10 preguntas (Repaso tema)</option>
+            <option value="15" selected>15 preguntas (Test completo de tema)</option>
+            <option value="25">25 preguntas (Entrenamiento medio)</option>
             <option value="40">40 preguntas (Simulacro largo)</option>
           </select>
         </div>
@@ -360,7 +354,7 @@
           </select>
         </div>
       </div>
-      <button class="btn-primary" onclick="startGlobalTest()">Comenzar Simulacro</button>
+      <button class="btn-primary" onclick="startGlobalTest()">Comenzar Test</button>
     </div>
 
     <div class="card" id="testActiveCard" style="display:none;margin-top:16px;"></div>
@@ -394,21 +388,28 @@
   </div>
 </div>
 
-<!-- CARGA DE LOS MÓDULOS DE TEMARIO -->
+<!-- CARGA DE LOS MÓDULOS DE TEMARIO Y BANCOS DE PREGUNTAS -->
 <script>
   window.TEMARIO_COMUN = [];
   window.TEMARIO_ESP_1 = [];
   window.TEMARIO_ESP_2 = [];
+  window.BANCO_COMUN = [];
+  window.BANCO_ESP_1 = [];
+  window.BANCO_ESP_2 = [];
 </script>
 <script src="temario_comun.js"></script>
 <script src="temario_esp_1.js"></script>
 <script src="temario_esp_2.js"></script>
+<script src="banco_comun.js"></script>
+<script src="banco_esp_1.js"></script>
+<script src="banco_esp_2.js"></script>
 
 <script>
   const SUPABASE_URL = "https://vsttmlkmjokublqyzrud.supabase.co";
   const SUPABASE_KEY = "sb_publishable_wfaSLbi8NZXZ-7tCRlwFZg_0jdqTMFX";
 
   let ALL_TOPICS = [];
+  let ALL_QUESTIONS = [];
   let currentFilter = 'all';
   let selectedTopicId = null;
 
@@ -421,11 +422,51 @@
       ...(window.TEMARIO_ESP_1 || []),
       ...(window.TEMARIO_ESP_2 || [])
     ];
-    const loadedComun = (window.TEMARIO_COMUN || []).length;
-    const loadedEsp1 = (window.TEMARIO_ESP_1 || []).length;
-    const loadedEsp2 = (window.TEMARIO_ESP_2 || []).length;
+
+    // Construir banco unificado de preguntas (las 3 incrustadas en cada tema + los bancos extra por tema)
+    ALL_QUESTIONS = [];
+    const extraPool = [
+      ...(window.BANCO_COMUN || []),
+      ...(window.BANCO_ESP_1 || []),
+      ...(window.BANCO_ESP_2 || [])
+    ];
+
+    ALL_TOPICS.forEach(t => {
+      const label = `Tema ${t.num} (${t.block === 'comun' ? 'Común' : 'Info'}): ${t.title}`;
+      (t.questions || []).forEach((q, idx) => {
+        ALL_QUESTIONS.push({ ...q, uid: `${t.id}_base_${idx}`, topicId: t.id, block: t.block, topicTitle: label });
+      });
+    });
+
+    extraPool.forEach((q, idx) => {
+      const t = ALL_TOPICS.find(x => x.id === q.topicId);
+      const label = t ? `Tema ${t.num} (${t.block === 'comun' ? 'Común' : 'Info'}): ${t.title}` : q.topicId;
+      const block = t ? t.block : (q.topicId.startsWith('comun') ? 'comun' : 'esp');
+      ALL_QUESTIONS.push({ ...q, uid: `${q.topicId}_ext_${idx}`, block, topicTitle: label });
+    });
+
+    // Poblar selector de temas individuales en el simulador
+    const scopeSelect = document.getElementById('testScope');
+    if (scopeSelect && ALL_TOPICS.length > 0) {
+      const optGroupComun = document.createElement('optgroup');
+      optGroupComun.label = '── Temas Individuales: Parte Común ──';
+      const optGroupEsp = document.createElement('optgroup');
+      optGroupEsp.label = '── Temas Individuales: Informática ──';
+
+      ALL_TOPICS.forEach(t => {
+        const qCount = ALL_QUESTIONS.filter(x => x.topicId === t.id).length;
+        const opt = document.createElement('option');
+        opt.value = `topic:${t.id}`;
+        opt.textContent = `${t.block === 'comun' ? 'Común' : 'Info'} T${t.num} · ${t.title} (${qCount} preg.)`;
+        if (t.block === 'comun') optGroupComun.appendChild(opt);
+        else optGroupEsp.appendChild(opt);
+      });
+      scopeSelect.appendChild(optGroupComun);
+      scopeSelect.appendChild(optGroupEsp);
+    }
+
     document.getElementById('modulesStatusText').innerHTML =
-      `Módulos activos en tu repositorio: <strong>Parte Común (${loadedComun}/10 temas)</strong> · <strong>Específica Bloque I (${loadedEsp1}/14 temas)</strong> · <strong>Específica Bloque II (${loadedEsp2}/13 temas)</strong>.`;
+      `Temario activo: <strong>${ALL_TOPICS.length} / 37 temas desarrollados</strong> · Banco de preguntas cargado: <strong>${ALL_QUESTIONS.length} preguntas tipo test</strong> listas para entrenar tema a tema o en simulacro.`;
 
     if (ALL_TOPICS.length > 0 && !selectedTopicId) {
       selectedTopicId = ALL_TOPICS[0].id;
@@ -441,6 +482,14 @@
     document.getElementById('view-' + name).classList.add('active');
     const nb = document.getElementById('nav-' + name);
     if (nb) nb.classList.add('active');
+  }
+
+  function launchTopicTest(topicId) {
+    switchView('test');
+    const sel = document.getElementById('testScope');
+    sel.value = `topic:${topicId}`;
+    document.getElementById('testCount').value = '15';
+    startGlobalTest();
   }
 
   function toggleTheme() {
@@ -466,7 +515,7 @@
     });
 
     if (filtered.length === 0) {
-      cont.innerHTML = `<p style="font-size:13px;color:var(--muted);padding:10px;">No hay temas cargados para este filtro todavía.</p>`;
+      cont.innerHTML = `<p style="font-size:13px;color:var(--muted);padding:10px;">No hay temas cargados para este filtro.</p>`;
       return;
     }
 
@@ -502,6 +551,7 @@
     const idx = ALL_TOPICS.findIndex(x => x.id === id);
     const prev = idx > 0 ? ALL_TOPICS[idx - 1] : null;
     const next = idx < ALL_TOPICS.length - 1 ? ALL_TOPICS[idx + 1] : null;
+    const topicTotalQ = ALL_QUESTIONS.filter(x => x.topicId === t.id).length;
 
     const sectionsHtml = (t.sections || []).map(s => `
       <div class="section-block">
@@ -531,11 +581,12 @@
             ${next ? `<button class="st-btn" onclick="selectTopic('${next.id}')">Siguiente →</button>` : ''}
           </div>
         </div>
-        <h2 style="font-size:23px;margin:10px 0 6px;">Tema ${t.num}.${t.title}</h2>
+        <h2 style="font-size:23px;margin:10px 0 6px;">Tema ${t.num}. ${t.title}</h2>
         <div class="status-controls">
           <button class="st-btn ${st==='pendiente'?'selected':''}" onclick="setTopicStatus('${t.id}','pendiente')">⚪ Pendiente</button>
           <button class="st-btn ${st==='estudio'?'selected':''}" onclick="setTopicStatus('${t.id}','estudio')">🟡 En estudio</button>
           <button class="st-btn ${st==='dominado'?'selected':''}" onclick="setTopicStatus('${t.id}','dominado')">🟢 Dominado</button>
+          <button class="btn-primary" style="padding:7px 14px;font-size:13px;" onclick="launchTopicTest('${t.id}')">📝 Hacer Test de este Tema (${topicTotalQ} preg.)</button>
         </div>
       </div>
 
@@ -561,7 +612,10 @@
 
       ${quizHtml ? `
         <div class="mini-quiz-box">
-          <h3 style="margin-bottom:12px;">🧠 Autoevaluación rápida del Tema ${t.num}</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <h3>🧠 Calentamiento rápido del Tema ${t.num} (3 preguntas)</h3>
+            <button class="btn-primary" style="font-size:13px;" onclick="launchTopicTest('${t.id}')">Abrir Test Completo de ${topicTotalQ} preguntas →</button>
+          </div>
           ${quizHtml}
         </div>
       ` : ''}
@@ -614,7 +668,7 @@
     document.getElementById('statFallos').textContent = `${(userState.failed || []).length} preguntas en saco de fallos`;
   }
 
-  /* SIMULADOR DE TEST GLOBAL */
+  /* SIMULADOR DE TEST GLOBAL Y POR TEMA */
   let currentTestQuestions = [];
   let currentTestAnswers = {};
 
@@ -623,15 +677,18 @@
     const count = parseInt(document.getElementById('testCount').value, 10);
     let pool = [];
 
-    ALL_TOPICS.forEach(t => {
-      if (scope === 'comun' && t.block !== 'comun') return;
-      if (scope === 'esp' && t.block !== 'esp') return;
-      (t.questions || []).forEach((q, idx) => {
-        const uid = `${t.id}_${idx}`;
-        if (scope === 'failed' && !(userState.failed || []).includes(uid)) return;
-        pool.push({ ...q, uid, topicTitle: `Tema ${t.num} (${t.block === 'comun' ? 'Común' : 'Info'}): ${t.title}` });
-      });
-    });
+    if (scope.startsWith('topic:')) {
+      const targetTid = scope.split(':')[1];
+      pool = ALL_QUESTIONS.filter(q => q.topicId === targetTid);
+    } else if (scope === 'comun') {
+      pool = ALL_QUESTIONS.filter(q => q.block === 'comun');
+    } else if (scope === 'esp') {
+      pool = ALL_QUESTIONS.filter(q => q.block === 'esp');
+    } else if (scope === 'failed') {
+      pool = ALL_QUESTIONS.filter(q => (userState.failed || []).includes(q.uid));
+    } else {
+      pool = [...ALL_QUESTIONS];
+    }
 
     if (pool.length === 0) {
       alert('No hay preguntas disponibles para ese filtro todavía.');
@@ -645,8 +702,8 @@
     const box = document.getElementById('testActiveCard');
     box.style.display = 'block';
     box.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <h3>Simulacro en curso (${currentTestQuestions.length} preguntas)</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+        <h3>Test en curso (${currentTestQuestions.length} preguntas)</h3>
         <button class="btn-primary" onclick="finishGlobalTest()">Corregir Examen</button>
       </div>
       ${currentTestQuestions.map((q, i) => `
@@ -654,14 +711,14 @@
           <div style="font-size:11px;color:var(--primary);font-weight:700;margin-bottom:4px;">${q.topicTitle}</div>
           <div style="font-weight:700;">${i + 1}. ${q.q}</div>
           ${q.options.map((opt, oi) => `
-            <button class="q-opt" id="gtest-opt-${i}-${oi}" onclick="selectTestOpt(${i},${oi})">
-              <strong>${['A','B','C','D'][oi]})</strong>${opt}
+            <button class="q-opt" id="gtest-opt-${i}-${oi}" onclick="selectTestOpt(${i}, ${oi})">
+              <strong>${['A','B','C','D'][oi]})</strong> ${opt}
             </button>
           `).join('')}
           <div class="q-exp" id="gtest-exp-${i}">💡 ${q.explanation}</div>
         </div>
       `).join('')}
-      <button class="btn-primary" style="width:100%;margin-top:10px;" onclick="finishGlobalTest()">Finalizar y Corregir Simulacro</button>
+      <button class="btn-primary" style="width:100%;margin-top:10px;" onclick="finishGlobalTest()">Finalizar y Corregir Test</button>
     `;
     box.scrollIntoView({ behavior: 'smooth' });
   }
@@ -711,7 +768,7 @@
     const box = document.getElementById('testActiveCard');
     box.insertAdjacentHTML('afterbegin', `
       <div style="background:var(--primary-soft);border:2px solid var(--primary);border-radius:14px;padding:18px;margin-bottom:18px;">
-        <h3>Resultado del Simulacro: ${sobre10} / 10</h3>
+        <h3>Resultado del Test: ${sobre10} / 10</h3>
         <p style="margin-top:6px;">✅ Aciertos: <strong>${aciertos}</strong> · ❌ Fallos: <strong>${fallos}</strong> · ⚪ En blanco: <strong>${blanco}</strong></p>
       </div>
     `);
