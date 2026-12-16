@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpoTech JCCM C1 | Escala Administrativa de Informática</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      border-color: #c7d2fe;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra de Navegación Superior -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+        <!-- Logo y Título -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-lg shadow-md">
+              C1
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">OpoTech JCCM C1</h1>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-brand-700 border border-indigo-200">
+                  OEP 2025-2026 · 29 Plazas
+                </span>
+              </div>
+              <p class="text-xs text-slate-500">Cuerpo Ejecutivo · Escala Administrativa de Informática</p>
+            </div>
+          </div>
+
+          <!-- Estado de Cuenta en Móvil -->
+          <div class="flex lg:hidden items-center gap-2">
+            <button onclick="openAuthModal()" id="mobile-auth-btn" class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 border border-indigo-200 text-xs font-bold">
+              Cuenta / Nube
+            </button>
+          </div>
+        </div>
+
+        <!-- Menú de Navegación + Usuario -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5">
+          <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto">
+            <button onclick="switchView('dashboard')" id="nav-dashboard" class="tab-active flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              Panel
+            </button>
+            <button onclick="switchView('syllabus')" id="nav-syllabus" class="text-slate-600 hover:text-slate-900 flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              Temario (37)
+            </button>
+            <button onclick="switchView('exam')" id="nav-exam" class="text-slate-600 hover:text-slate-900 flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              Test
+            </button>
+            <button onclick="switchView('ranking')" id="nav-ranking" class="text-slate-600 hover:text-slate-900 flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              Comunidad
+            </button>
+          </nav>
+
+          <!-- Indicador de Sincronización y Usuario -->
+          <div class="hidden lg:flex items-center gap-2">
+            <div id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold">
+              <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="sync-label">Conectando...</span>
+            </div>
+            <button onclick="openAuthModal()" id="desktop-auth-btn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+              <span id="header-user-name">Iniciar Sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner de Estado de Cuenta (aviso si está en modo invitado/anónimo) -->
+  <div id="guest-banner" class="hidden bg-gradient-to-r from-violet-100 via-indigo-50 to-purple-100 border-b border-indigo-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-indigo-950">
+        <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white font-bold uppercase tracking-wider text-[10px]">Modo Invitado</span>
+        <span>Estás usando una sesión temporal. <strong>Crea tu cuenta con correo y contraseña</strong> para guardar tu progreso y entrar desde cualquier dispositivo.</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openAuthModal('register')" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold transition">
+          Crear Cuenta Gratis
+        </button>
+        <button onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-brand-700 border border-indigo-200 font-bold transition">
+          Ya tengo cuenta
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor Principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== VISTA 1: DASHBOARD ==================== -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- Banner Institucional y Descargas -->
+      <div class="bg-gradient-to-r from-brand-800 via-brand-700 to-violet-700 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="max-w-2xl space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-semibold backdrop-blur-sm">
+              <span>Junta de Comunidades de Castilla-La Mancha</span>
+              <span>•</span>
+              <span>Subgrupo C1</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Tu centro de alto rendimiento para la oposición de Informática C1</h2>
+            <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+              Estudia los 37 temas oficiales (10 comunes + 27 específicos de informática), repasa apuntes clave y entrena con simulacros tipo test con penalización real.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+            <button onclick="downloadFullSyllabus('md')" class="inline-flex items-center justify-center gap-2 bg-white text-brand-800 hover:bg-indigo-50 font-bold px-4 py-2.5 rounded-xl text-sm shadow transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Descargar Temario Completo (.MD)
+            </button>
+            <button onclick="downloadFullSyllabus('html')" class="inline-flex items-center justify-center gap-2 bg-brand-900/60 hover:bg-brand-900 text-white border border-white/25 font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              Descargar Guía Imprimible (.HTML)
+            </button>
+          </div>
+        </div>
+
+        <!-- Enlaces Oficiales JCCM -->
+        <div class="relative z-10 mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+          <span class="text-indigo-200 font-medium">Enlaces oficiales JCCM:</span>
+          <a href="https://empleopublico.castillalamancha.es/procesos-selectivos/abiertos/turno-libre/2025-2026-cuerpo-ejecutivo-escala-administrativa-de-0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-white font-medium transition">
+            <span>Ficha Oficial Convocatoria</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+          <a href="https://empleopublico.castillalamancha.es/system/files/ficheros/temario_c1_escala_administrativa_de_informatica-l.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-white font-medium transition">
+            <span>PDF Programa Oficial DOCM</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tarjetas de KPIs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Temario Dominado</span>
+            <span class="p-2 rounded-lg bg-indigo-50 text-brand-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span id="stat-topics-done" class="text-3xl font-extrabold text-slate-900">0</span>
+            <span class="text-sm font-medium text-slate-500">/ 37 temas</span>
+          </div>
+          <div class="mt-3 w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div id="stat-topics-bar" class="bg-brand-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Exámenes Realizados</span>
+            <span class="p-2 rounded-lg bg-violet-50 text-violet-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span id="stat-exams-count" class="text-3xl font-extrabold text-slate-900">0</span>
+            <span class="text-sm font-medium text-slate-500">simulacros</span>
+          </div>
+          <p id="stat-questions-answered" class="mt-2 text-xs text-slate-500">0 preguntas respondidas</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Nota Media Test</span>
+            <span class="p-2 rounded-lg bg-emerald-50 text-emerald-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span id="stat-avg-score" class="text-3xl font-extrabold text-slate-900">—</span>
+            <span class="text-sm font-medium text-slate-500">/ 10 pts</span>
+          </div>
+          <p class="mt-2 text-xs text-slate-500">Con penalización aplicada</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Racha y Fallos</span>
+            <span class="p-2 rounded-lg bg-amber-50 text-amber-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+            </span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span id="stat-streak" class="text-3xl font-extrabold text-slate-900">1</span>
+            <span class="text-sm font-medium text-slate-500">días seguidos</span>
+          </div>
+          <p class="mt-2 text-xs text-slate-500"><span id="stat-failed-bank" class="font-semibold text-rose-600">0</span> preguntas en saco de fallos</p>
+        </div>
+      </div>
+
+      <!-- Progreso por Bloques + Accesos Rápidos -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-900">Progreso por Bloque del Programa</h3>
+            <button onclick="resetProgress()" class="text-xs text-slate-400 hover:text-rose-600 font-medium transition">Reiniciar progreso</button>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Bloque I -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="flex items-center justify-between mb-2">
+                <div>
+                  <span class="text-xs font-bold uppercase text-brand-600">Bloque I · Parte Común</span>
+                  <h4 class="text-sm font-bold text-slate-800">Legislación General, Estatuto CLM y Seguridad (Temas 1 al 10)</h4>
+                </div>
+                <span id="prog-common-text" class="text-sm font-extrabold text-slate-700">0 / 10</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-2.5">
+                <div id="prog-common-bar" class="bg-brand-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Bloque II -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="flex items-center justify-between mb-2">
+                <div>
+                  <span class="text-xs font-bold uppercase text-violet-600">Bloque II · Parte Específica</span>
+                  <h4 class="text-sm font-bold text-slate-800">Sistemas, Desarrollo, Bases de Datos, Redes y ENS (Temas 1 al 27)</h4>
+                </div>
+                <span id="prog-spec-text" class="text-sm font-extrabold text-slate-700">0 / 27</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-2.5">
+                <div id="prog-spec-bar" class="bg-violet-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Historial reciente -->
+          <div>
+            <h4 class="text-sm font-bold text-slate-700 mb-3">Últimos simulacros realizados</h4>
+            <div id="recent-exams-list" class="space-y-2 text-sm text-slate-500">
+              <p class="italic text-xs">Aún no has realizado ningún examen. ¡Empieza un simulacro para medir tu nivel!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta de Entrenamiento Rápido -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <h3 class="text-lg font-bold text-slate-900">Entrenamiento Rápido</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Lanza directamente una sesión de práctica adaptada a tu tiempo disponible.
+            </p>
+
+            <div class="space-y-2.5">
+              <button onclick="quickStartExam('full', 20)" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-indigo-50/40 transition group">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm text-slate-800 group-hover:text-brand-700">Simulacro Express (20 preg.)</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-100 text-brand-700">20 min</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">Mezcla proporcional de Parte Común e Informática.</p>
+              </button>
+
+              <button onclick="quickStartExam('full', 80)" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-violet-500 hover:bg-violet-50/40 transition group">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm text-slate-800 group-hover:text-violet-700">Simulacro Oficial (80 preg.)</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded bg-violet-100 text-violet-700">90 min</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">Formato examen JCCM con penalización 1/3.</p>
+              </button>
+
+              <button onclick="quickStartExam('failed', 20)" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-rose-400 hover:bg-rose-50/40 transition group">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm text-slate-800 group-hover:text-rose-700">Repasar Mis Fallos</span>
+                  <span id="badge-failed-btn" class="text-xs font-semibold px-2 py-0.5 rounded bg-rose-100 text-rose-700">0 disp.</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">Practica únicamente las preguntas que has fallado.</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900">
+            <strong>Consejo JCCM C1:</strong> En los cuestionarios de la Junta, las respuestas erróneas suelen penalizar 1/3 o 1/4 del valor de un acierto. Practica cuándo arriesgar y cuándo dejar en blanco.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: TEMARIO (37 TEMAS) ==================== -->
+    <section id="view-syllabus" class="hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Programa Oficial Desarrollado (37 Temas)</h2>
+          <p class="text-sm text-slate-500">Consulta los epígrafes del DOCM, estudia los resúmenes clave y realiza mini-tests por tema.</p>
+        </div>
+        <button onclick="downloadFullSyllabus('md')" class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Descargar Apuntes en Markdown
+        </button>
+      </div>
+
+      <!-- Barra de Filtros y Buscador -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" id="syllabus-search" oninput="renderSyllabus()" placeholder="Buscar por tema, ley, tecnología (ej. Ley 39/2015, SQL, TCP/IP, ENS, Linux)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent" />
+        </div>
+
+        <select id="syllabus-block-filter" onchange="renderSyllabus()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <option value="all">Todos los bloques (37)</option>
+          <option value="comun">Parte Común (10 temas)</option>
+          <option value="especifica">Parte Específica Informática (27 temas)</option>
+        </select>
+
+        <select id="syllabus-status-filter" onchange="renderSyllabus()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <option value="all">Todos los estados</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="estudiando">En estudio</option>
+          <option value="dominado">Dominado</option>
+        </select>
+      </div>
+
+      <!-- Grid de Temas -->
+      <div id="syllabus-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Renderizado dinámico por JS -->
+      </div>
+    </section>
+
+    <!-- ==================== MODAL DETALLE DE TEMA ==================== -->
+    <div id="topic-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden my-auto">
+        <!-- Cabecera Modal -->
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="modal-topic-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-brand-700">Parte Común</span>
+              <span id="modal-topic-num" class="text-xs font-bold text-slate-400">Tema 1</span>
+            </div>
+            <h3 id="modal-topic-title" class="text-lg sm:text-xl font-extrabold text-slate-900">Título del tema</h3>
+          </div>
+          <button onclick="closeTopicModal()" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Cuerpo Modal -->
+        <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
+          <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-brand-800 mb-1.5">Epígrafes Oficiales (DOCM)</h4>
+            <p id="modal-topic-official" class="text-slate-800 font-medium"></p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Desarrollo y Esquema de Estudio</h4>
+            <div id="modal-topic-summary" class="space-y-2.5 text-slate-700"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Normativa / Tecnologías Clave</h4>
+              <ul id="modal-topic-refs" class="list-disc list-inside space-y-1 text-xs text-slate-700 font-medium"></ul>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">Truco de Examen C1 JCCM</h4>
+              <p id="modal-topic-tip" class="text-xs text-amber-950 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Notas Personales Sincronizadas en la Nube -->
+          <div class="p-4 rounded-xl bg-violet-50/70 border border-violet-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-violet-900 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-violet-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                Mis Apuntes y Reglas Mnemotécnicas (Sincronizado en la nube)
+              </h4>
+              <span id="note-save-status" class="text-[11px] font-semibold text-violet-600">Guardado</span>
+            </div>
+            <textarea id="modal-topic-note" rows="3" placeholder="Escribe aquí tus esquemas propios, artículos clave o dudas de este tema. Se guardarán automáticamente en tu cuenta..." class="w-full p-3 rounded-xl border border-violet-200 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500"></textarea>
+            <div class="flex justify-end">
+              <button onclick="saveTopicPersonalNote()" class="px-3.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition">
+                Guardar Nota Personal
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantalla C: Resultados y Corrección Detallada -->
+      <div id="exam-results-panel" class="hidden space-y-6">
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-6 border-b border-slate-100">
+            <div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">Resultados del Simulacro</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Calificación Final: <span id="res-score" class="text-brand-600">0.00</span> / 10</h2>
+              <p id="res-feedback" class="text-sm text-slate-500 mt-1">Resumen de tu desempeño.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="resetExamToConfig()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow transition">
+                Hacer Nuevo Examen
+              </button>
+              <button onclick="switchView('dashboard')" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+                Volver al Panel
+              </button>
+            </div>
+          </div>
+
+          <!-- Desglose numérico -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-center">
+              <span class="text-xs font-bold uppercase text-emerald-700">Aciertos</span>
+              <p id="res-correct" class="text-2xl font-extrabold text-emerald-800 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200 text-center">
+              <span class="text-xs font-bold uppercase text-rose-700">Fallos</span>
+              <p id="res-wrong" class="text-2xl font-extrabold text-rose-800 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+              <span class="text-xs font-bold uppercase text-slate-600">En Blanco</span>
+              <p id="res-blank" class="text-2xl font-extrabold text-slate-800 mt-1">0</p>
+            </div>
+            <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-center">
+              <span class="text-xs font-bold uppercase text-brand-700">Descuento Penaliz.</span>
+              <p id="res-penalty-deducted" class="text-2xl font-extrabold text-brand-800 mt-1">-0.00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revisión Pregunta por Pregunta -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-900">Revisión Detallada y Explicaciones</h3>
+            <select id="review-filter" onchange="renderReviewList()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 bg-white">
+              <option value="all">Mostrar todas</option>
+              <option value="wrong">Solo falladas</option>
+              <option value="blank">Solo en blanco</option>
+            </select>
+          </div>
+          <div id="review-questions-list" class="space-y-4">
+            <!-- Tarjetas de revisión -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 4: COMUNIDAD Y RANKING MULTIUSUARIO ==================== -->
+    <section id="view-ranking" class="hidden space-y-6">
+      <div class="bg-gradient-to-r from-violet-800 via-brand-700 to-indigo-800 rounded-2xl p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-white/15 text-indigo-100">Comunidad de Opositores JCCM C1</span>
+          <h2 class="text-2xl font-extrabold">Clasificación y Progreso Compartido</h2>
+          <p class="text-sm text-indigo-100 max-w-2xl">
+            Compara tu ritmo de estudio con otros aspirantes a la Escala Administrativa de Informática de Castilla-La Mancha. Cada usuario conserva su cuenta privada y aporta sus métricas globales.
+          </p>
+        </div>
+        <button onclick="openAuthModal()" class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-brand-800 hover:bg-indigo-50 font-bold text-xs sm:text-sm shadow transition">
+          Gestionar Mi Perfil Público
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-slate-900">Tabla de Líderes (Temas Dominados y Nota Media)</h3>
+          <span id="community-count-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 text-xs font-bold">0 opositores activos</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-5">Pos.</th>
+                <th class="py-3.5 px-5">Opositor/a</th>
+                <th class="py-3.5 px-5">Temario Dominado</th>
+                <th class="py-3.5 px-5">Simulacros</th>
+                <th class="py-3.5 px-5">Nota Media</th>
+                <th class="py-3.5 px-5">Puntos Estudio</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody" class="divide-y divide-slate-100 text-sm">
+              <tr>
+                <td colspan="6" class="py-8 text-center text-slate-400 text-xs">Cargando clasificación en tiempo real...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODAL DE AUTENTICACIÓN Y PERFIL EN LA NUBE ==================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+        <!-- Cabecera -->
+        <div class="px-6 py-4 bg-gradient-to-r from-brand-700 to-violet-700 text-white flex items-center justify-between">
+          <div>
+            <h3 id="auth-modal-title" class="text-lg font-extrabold">Acceso a tu Cuenta en la Nube</h3>
+            <p class="text-xs text-indigo-100">Sincroniza tu estudio en móvil, tablet y ordenador</p>
+          </div>
+          <button onclick="closeAuthModal()" class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Vista A: Formulario Login / Registro / Recuperación -->
+        <div id="auth-forms-container" class="p-6 space-y-4">
+          <!-- Selector de Pestaña -->
+          <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl">
+            <button onclick="setAuthTab('login')" id="auth-tab-login" class="py-2 rounded-lg text-xs font-bold bg-white text-brand-700 shadow-sm transition">
+              Iniciar Sesión
+            </button>
+            <button onclick="setAuthTab('register')" id="auth-tab-register" class="py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              Crear Cuenta
+            </button>
+          </div>
+
+          <div id="auth-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium"></div>
+          <div id="auth-info-box" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 font-medium"></div>
+
+          <!-- Formulario de Login -->
+          <form id="form-login" onsubmit="handleEmailLogin(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Correo electrónico</label>
+              <input type="email" id="login-email" required placeholder="tu.correo@ejemplo.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold text-slate-600">Contraseña</label>
+                <button type="button" onclick="handlePasswordReset()" class="text-[11px] font-semibold text-brand-600 hover:underline">
+                  ¿Olvidaste tu contraseña?
+                </button>
+              </div>
+              <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <button type="submit" id="btn-submit-login" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow transition">
+              Entrar y Sincronizar Progreso
+            </button>
+          </form>
+
+          <!-- Formulario de Registro -->
+          <form id="form-register" onsubmit="handleEmailRegister(event)" class="hidden space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Nombre o Alias de Opositor/a</label>
+              <input type="text" id="reg-name" required placeholder="Ej. Laura G. (Toledo)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Correo electrónico</label>
+              <input type="email" id="reg-email" required placeholder="tu.correo@ejemplo.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Contraseña (mínimo 6 caracteres)</label>
+              <input type="password" id="reg-password" required minlength="6" placeholder="Crea una contraseña segura" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              Si ya habías estudiado en esta sesión como invitado, tus temas completados y tests se vincularán automáticamente a tu nueva cuenta.
+            </p>
+            <button type="submit" id="btn-submit-register" class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm shadow transition">
+              Crear Cuenta y Guardar en la Nube
+            </button>
+          </form>
+
+          <div class="pt-3 border-t border-slate-100 text-center">
+            <button type="button" onclick="continueAsGuest()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">
+              Continuar en modo demostración rápida (Invitado) →
+            </button>
+          </div>
+        </div>
+
+        <!-- Vista B: Perfil de Usuario Conectado -->
+        <div id="auth-profile-container" class="hidden p-6 space-y-4">
+          <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+            <div id="profile-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-violet-600 text-white font-extrabold text-lg flex items-center justify-center shadow">
+              OP
+            </div>
+            <div class="min-w-0 flex-1">
+              <p id="profile-display-name" class="font-extrabold text-slate-900 text-base truncate">Opositor C1</p>
+              <p id="profile-display-email" class="text-xs text-slate-500 truncate">usuario@correo.com</p>
+              <span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                ● Sincronización Activa en Tiempo Real
+              </span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs font-bold text-slate-600">Alias visible en la Comunidad</label>
+            <div class="flex gap-2">
+              <input type="text" id="profile-edit-name" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <button onclick="updateProfileDisplayName()" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
+                Actualizar
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
+            <p><strong>ID de Usuario:</strong> <span id="profile-uid-text" class="font-mono text-[11px] break-all"></span></p>
+            <p>Puedes abrir esta aplicación desde cualquier navegador e iniciar sesión con tu correo y contraseña para recuperar todos tus temas, notas y simulacros.</p>
+          </div>
+
+          <div class="pt-2 flex items-center justify-between gap-3">
+            <button onclick="closeAuthModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition">
+              Cerrar Ventana
+            </button>
+            <button onclick="handleLogout()" class="flex-1 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+              Cerrar Sesión
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p><strong>OpoTech JCCM C1</strong> · Herramienta de estudio para la Escala Administrativa de Informática (Subgrupo C1).</p>
+      <p id="footer-sync-status">Sincronización en la nube activada · Acceso multidispositivo.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK (Auth + Cloud Firestore) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      updateProfile,
+      signOut,
+      onAuthStateChanged,
+      EmailAuthProvider,
+      linkWithCredential
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'opotech-jccm-c1';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let unsubscribeUserDoc = null;
+    let unsubscribeLeaderboard = null;
+    let isRemoteUpdate = false;
+
+    if (firebaseConfig) {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+    }
+
+    // Exponer bridge global hacia la lógica de la interfaz
+    window.cloudBridge = {
+      isReady: () => Boolean(auth && db && currentUser),
+      getCurrentUser: () => currentUser,
+
+      async saveUserState(stateObj) {
+        if (!auth || !db || !currentUser || isRemoteUpdate) return;
+        const uid = currentUser.uid;
+        try {
+          setSyncIndicator('saving');
+          const userDocRef = doc(db, 'artifacts', appId, 'users', uid, 'studyData', 'progress');
+          await setDoc(userDocRef, {
+            topicStatus: stateObj.topicStatus || {},
+            topicNotes: stateObj.topicNotes || {},
+            examsHistory: stateObj.examsHistory || [],
+            failedQuestionIds: stateObj.failedQuestionIds || [],
+            streak: stateObj.streak || { count: 1, lastDate: new Date().toISOString().slice(0, 10) },
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+
+          // Actualizar resumen público para la clasificación multiusuario
+          await this.syncPublicLeaderboard(stateObj);
+          setSyncIndicator('synced');
+        } catch (err) {
+          console.error('Error guardando en Firestore:', err);
+          setSyncIndicator('error');
+        }
+      },
+
+      async syncPublicLeaderboard(stateObj) {
+        if (!auth || !db || !currentUser) return;
+        const uid = currentUser.uid;
+        const isAnon = currentUser.isAnonymous;
+        const displayName = currentUser.displayName || (isAnon ? `Invitado-${uid.slice(0, 4)}` : currentUser.email.split('@')[0]);
+
+        const doneCount = Object.values(stateObj.topicStatus || {}).filter(v => v === 'dominado').length;
+        const studyingCount = Object.values(stateObj.topicStatus || {}).filter(v => v === 'estudiando').length;
+        const exams = stateObj.examsHistory || [];
+        const avgScore = exams.length > 0
+          ? Number((exams.reduce((acc, e) => acc + parseFloat(e.score || 0), 0) / exams.length).toFixed(2))
+          : 0;
+        const points = (doneCount * 100) + (studyingCount * 25) + (exams.length * 40) + Math.round(avgScore * 15);
+
+        const publicRef = doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', uid);
+        await setDoc(publicRef, {
+          uid,
+          displayName,
+          isRegistered: !isAnon,
+          doneCount,
+          examsCount: exams.length,
+          avgScore,
+          points,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      },
+
+      async registerWithEmail(name, email, password) {
+        if (!auth) throw new Error('Servicio en la nube no configurado.');
+        const currentStateSnapshot = JSON.parse(JSON.stringify(window.getAppState()));
+
+        let userCred;
+        if (auth.currentUser && auth.currentUser.isAnonymous) {
+          // Vincular cuenta anónima actual para conservar todo el progreso previo
+          const credential = EmailAuthProvider.credential(email, password);
+          userCred = await linkWithCredential(auth.currentUser, credential);
+        } else {
+          userCred = await createUserWithEmailAndPassword(auth, email, password);
+        }
+
+        await updateProfile(userCred.user, { displayName: name });
+        currentUser = userCred.user;
+        updateAuthUI(currentUser);
+        await this.saveUserState(currentStateSnapshot);
+        return userCred.user;
+      },
+
+      async loginWithEmail(email, password) {
+        if (!auth) throw new Error('Servicio en la nube no configurado.');
+        const userCred = await signInWithEmailAndPassword(auth, email, password);
+        currentUser = userCred.user;
+        return userCred.user;
+      },
+
+      async resetPassword(email) {
+        if (!auth) throw new Error('Servicio en la nube no configurado.');
+        await sendPasswordResetEmail(auth, email);
+      },
+
+      async updateUserName(newName) {
+        if (!auth || !auth.currentUser) return;
+        await updateProfile(auth.currentUser, { displayName: newName });
+        currentUser = auth.currentUser;
+        updateAuthUI(currentUser);
+        await this.syncPublicLeaderboard(window.getAppState());
+      },
+
+      async logout() {
+        if (!auth) return;
+        if (unsubscribeUserDoc) unsubscribeUserDoc();
+        await signOut(auth);
+        // Iniciar sesión anónima limpia para seguir permitiendo uso invitado
+        await signInAnonymously(auth);
+      }
+    };
+
+    function setSyncIndicator(status) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      if (!dot || !label) return;
+
+      if (status === 'synced') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        label.textContent = currentUser && !currentUser.isAnonymous ? 'Nube sincronizada' : 'Nube (Invitado)';
+      } else if (status === 'saving') {
+        dot.className = 'w-2 h-2 rounded-full bg-indigo-500 animate-ping';
+        label.textContent = 'Guardando...';
+      } else if (status === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        label.textContent = 'Sin conexión nube';
+      }
+    }
+
+    function updateAuthUI(user) {
+      const headerName = document.getElementById('header-user-name');
+      const mobileBtn = document.getElementById('mobile-auth-btn');
+      const guestBanner = document.getElementById('guest-banner');
+      const formsContainer = document.getElementById('auth-forms-container');
+      const profileContainer = document.getElementById('auth-profile-container');
+
+      if (!user || user.isAnonymous) {
+        if (headerName) headerName.textContent = 'Entrar / Registro';
+        if (mobileBtn) mobileBtn.textContent = 'Entrar / Registro';
+        if (guestBanner) guestBanner.classList.remove('hidden');
+        if (formsContainer) formsContainer.classList.remove('hidden');
+        if (profileContainer) profileContainer.classList.add('hidden');
+        setSyncIndicator('synced');
+      } else {
+        const name = user.displayName || user.email.split('@')[0];
+        if (headerName) headerName.textContent = name;
+        if (mobileBtn) mobileBtn.textContent = name;
+        if (guestBanner) guestBanner.classList.add('hidden');
+
+        if (formsContainer) formsContainer.classList.add('hidden');
+        if (profileContainer) profileContainer.classList.remove('hidden');
+
+        document.getElementById('profile-avatar').textContent = name.slice(0, 2).toUpperCase();
+        document.getElementById('profile-display-name').textContent = name;
+        document.getElementById('profile-display-email').textContent = user.email;
+        document.getElementById('profile-edit-name').value = name;
+        document.getElementById('profile-uid-text').textContent = user.uid;
+        setSyncIndicator('synced');
+      }
+    }
+
+    function attachUserRealtimeListener(user) {
+      if (!db || !user) return;
+      if (unsubscribeUserDoc) unsubscribeUserDoc();
+
+      const userDocRef = doc(db, 'artifacts', appId, 'users', user.uid, 'studyData', 'progress');
+      unsubscribeUserDoc = onSnapshot(
+        userDocRef,
+        (docSnap) => {
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            isRemoteUpdate = true;
+            window.applyRemoteState(data);
+            isRemoteUpdate = false;
+          } else {
+            // Si es un usuario nuevo sin documento en la nube, subir estado inicial
+            window.cloudBridge.saveUserState(window.getAppState());
+          }
+          setSyncIndicator('synced');
+        },
+        (error) => {
+          console.error('Error escuchando datos de usuario:', error);
+          setSyncIndicator('error');
+        }
+      );
+    }
+
+    function attachLeaderboardListener() {
+      if (!db || !currentUser) return;
+      if (unsubscribeLeaderboard) unsubscribeLeaderboard();
+
+      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+      unsubscribeLeaderboard = onSnapshot(
+        colRef,
+        (snapshot) => {
+          const rows = [];
+          snapshot.forEach(d => rows.push(d.data()));
+          // Ordenar en memoria por puntos descendentes
+          rows.sort((a, b) => (b.points || 0) - (a.points || 0));
+          window.renderCommunityLeaderboard(rows, currentUser?.uid);
+        },
+        (error) => {
+          console.error('Error escuchando clasificación:', error);
+        }
+      );
+    }
+
+    async function initFirebaseAuth() {
+      if (!auth) {
+        setSyncIndicator('error');
+        return;
+      }
+
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.error('Error inicializando autenticación:', err);
+        try {
+          await signInAnonymously(auth);
+        } catch (e2) {
+          console.error('Error fallback anónimo:', e2);
+        }
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        updateAuthUI(user);
+        if (user) {
+          attachUserRealtimeListener(user);
+          attachLeaderboardListener();
+        }
+      });
+    }
+
+    initFirebaseAuth();
+  </script>
+
+  <script>
+    // =========================================================================
+    // 3. ESTADO GLOBAL Y PERSISTENCIA EN LA NUBE (FIRESTORE + RESPALDO LOCAL)
+    // =========================================================================
+    const STORAGE_KEY = 'opotech_jccm_c1_state_v2';
+
+    let appState = {
+      topicStatus: {}, // { 'C1': 'dominado', 'E2': 'estudiando', ... }
+      topicNotes: {},  // { 'C1': 'Mis apuntes...', ... }
+      examsHistory: [], // [{ date, title, score, correct, wrong, blank, total }]
+      failedQuestionIds: [], // [12, 45, ...]
+      streak: { count: 1, lastDate: new Date().toISOString().slice(0, 10) }
+    };
+
+    window.getAppState = () => appState;
+
+    window.applyRemoteState = (remoteData) => {
+      appState = {
+        topicStatus: remoteData.topicStatus || {},
+        topicNotes: remoteData.topicNotes || {},
+        examsHistory: remoteData.examsHistory || [],
+        failedQuestionIds: remoteData.failedQuestionIds || [],
+        streak: remoteData.streak || appState.streak
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      renderDashboard();
+      renderSyllabus();
+      if (currentModalTopicId) {
+        document.getElementById('modal-topic-status').value = appState.topicStatus[currentModalTopicId] || 'pendiente';
+        document.getElementById('modal-topic-note').value = appState.topicNotes[currentModalTopicId] || '';
+      }
+    };
+
+    let currentModalTopicId = null;
+
+    // Estado del examen activo
+    let activeExam = {
+      title: '',
+      questions: [],
+      userAnswers: {}, // { index: optionIndex }
+      currentIndex: 0,
+      penalty: 0.3333,
+      timerEnabled: true,
+      secondsRemaining: 0,
+      timerInterval: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+        updateStreak();
+      } catch (e) {
+        console.error('Error cargando estado:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Error guardando respaldo local:', e);
+      }
+      if (window.cloudBridge && window.cloudBridge.isReady()) {
+        window.cloudBridge.saveUserState(appState);
+      }
+    }
+
+    function updateStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (!appState.streak || !appState.streak.lastDate) {
+        appState.streak = { count: 1, lastDate: today };
+      } else if (appState.streak.lastDate !== today) {
+        const last = new Date(appState.streak.lastDate);
+        const now = new Date(today);
+        const diffDays = Math.round((now - last) / (1000 * 60 * 60 * 24));
+        if (diffDays === 1) {
+          appState.streak.count += 1;
+        } else if (diffDays > 1) {
+          appState.streak.count = 1;
+        }
+        appState.streak.lastDate = today;
+      }
+      saveState();
+    }
+
+    function showToast(msg, icon = '✓') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      }, 10);
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 4. NAVEGACIÓN ENTRE VISTAS
+    // =========================================================================
+    function switchView(viewName) {
+      ['dashboard', 'syllabus', 'exam', 'ranking'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+        const navBtn = document.getElementById(`nav-${v}`);
+        navBtn.classList.remove('tab-active');
+        navBtn.classList.add('text-slate-600', 'hover:text-slate-900');
+      });
+
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`nav-${viewName}`);
+      activeBtn.classList.add('tab-active');
+      activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900');
+
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'syllabus') renderSyllabus();
+    }
+
+    // =========================================================================
+    // 4B. GESTIÓN DE AUTENTICACIÓN, PERFIL Y COMUNIDAD
+    // =========================================================================
+    function openAuthModal(defaultTab = 'login') {
+      document.getElementById('auth-error-box').classList.add('hidden');
+      document.getElementById('auth-info-box').classList.add('hidden');
+      setAuthTab(defaultTab);
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+
+    function setAuthTab(tab) {
+      const loginForm = document.getElementById('form-login');
+      const regForm = document.getElementById('form-register');
+      const tabLogin = document.getElementById('auth-tab-login');
+      const tabReg = document.getElementById('auth-tab-register');
+
+      document.getElementById('auth-error-box').classList.add('hidden');
+      document.getElementById('auth-info-box').classList.add('hidden');
+
+      if (tab === 'register') {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        tabReg.className = 'py-2 rounded-lg text-xs font-bold bg-white text-violet-700 shadow-sm transition';
+        tabLogin.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      } else {
+        regForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+        tabLogin.className = 'py-2 rounded-lg text-xs font-bold bg-white text-brand-700 shadow-sm transition';
+        tabReg.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      }
+    }
+
+    function showAuthMessage(type, text) {
+      const errBox = document.getElementById('auth-error-box');
+      const infoBox = document.getElementById('auth-info-box');
+      errBox.classList.add('hidden');
+      infoBox.classList.add('hidden');
+      if (type === 'error') {
+        errBox.textContent = text;
+        errBox.classList.remove('hidden');
+      } else {
+        infoBox.textContent = text;
+        infoBox.classList.remove('hidden');
+      }
+    }
+
+    function mapFirebaseAuthError(code) {
+      const map = {
+        'auth/invalid-email': 'El formato del correo electrónico no es válido.',
+        'auth/user-not-found': 'No existe ninguna cuenta registrada con ese correo.',
+        'auth/wrong-password': 'La contraseña introducida no es correcta.',
+        'auth/invalid-credential': 'Correo o contraseña incorrectos.',
+        'auth/email-already-in-use': 'Ese correo electrónico ya está registrado. Inicia sesión.',
+        'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres.',
+        'auth/too-many-requests': 'Demasiados intentos fallidos. Espera unos minutos.'
+      };
+      return map[code] || 'No se pudo completar la operación. Verifica tus datos e inténtalo de nuevo.';
+    }
+
+    async function handleEmailLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const btn = document.getElementById('btn-submit-login');
+      btn.disabled = true;
+      btn.textContent = 'Conectando...';
+
+      try {
+        await window.cloudBridge.loginWithEmail(email, password);
+        closeAuthModal();
+        showToast('¡Bienvenido de nuevo! Progreso sincronizado.', '☁️');
+      } catch (err) {
+        showAuthMessage('error', mapFirebaseAuthError(err.code));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Entrar y Sincronizar Progreso';
+      }
+    }
+
+    async function handleEmailRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const btn = document.getElementById('btn-submit-register');
+      btn.disabled = true;
+      btn.textContent = 'Creando cuenta...';
+
+      try {
+        await window.cloudBridge.registerWithEmail(name, email, password);
+        closeAuthModal();
+        showToast('Cuenta creada y vinculada a la nube', '🎉');
+      } catch (err) {
+        showAuthMessage('error', mapFirebaseAuthError(err.code));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Crear Cuenta y Guardar en la Nube';
+      }
+    }
+
+    async function handlePasswordReset() {
+      const email = document.getElementById('login-email').value.trim();
+      if (!email) {
+        showAuthMessage('error', 'Escribe primero tu correo electrónico en el campo superior para enviarte el enlace de recuperación.');
+        return;
+      }
+      try {
+        await window.cloudBridge.resetPassword(email);
+        showAuthMessage('info', `Hemos enviado un correo de restablecimiento de contraseña a ${email}. Revisa tu bandeja de entrada o spam.`);
+      } catch (err) {
+        showAuthMessage('error', mapFirebaseAuthError(err.code));
+      }
+    }
+
+    function continueAsGuest() {
+      closeAuthModal();
+      showToast('Modo demostración activo. Puedes crear tu cuenta cuando quieras.');
+    }
+
+    async function updateProfileDisplayName() {
+      const newName = document.getElementById('profile-edit-name').value.trim();
+      if (!newName) return;
+      await window.cloudBridge.updateUserName(newName);
+      showToast('Alias actualizado en tu perfil y comunidad');
+    }
+
+    async function handleLogout() {
+      await window.cloudBridge.logout();
+      appState = {
+        topicStatus: {},
+        topicNotes: {},
+        examsHistory: [],
+        failedQuestionIds: [],
+        streak: { count: 1, lastDate: new Date().toISOString().slice(0, 10) }
+      };
+      localStorage.removeItem(STORAGE_KEY);
+      renderDashboard();
+      renderSyllabus();
+      closeAuthModal();
+      showToast('Sesión cerrada correctamente', '👋');
+    }
+
+    window.renderCommunityLeaderboard = (rows, myUid) => {
+      const tbody = document.getElementById('leaderboard-tbody');
+      const badge = document.getElementById('community-count-badge');
+      if (!tbody) return;
+
+      badge.textContent = `${rows.length} opositores activos`;
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-xs">Aún no hay registros en la clasificación. ¡Completa un tema o simulacro para estrenarla!</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.slice(0, 25).map((r, index) => {
+        const isMe = r.uid === myUid;
+        const rowCls = isMe ? 'bg-indigo-50/70 font-semibold' : 'hover:bg-slate-50';
+        const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`;
+        const pct = Math.round(((r.doneCount || 0) / SYLLABUS_DATA.length) * 100);
+
+        return `
+          <tr class="${rowCls}">
+            <td class="py-3.5 px-5 font-extrabold text-slate-700">${medal}</td>
+            <td class="py-3.5 px-5">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900">${r.displayName || 'Opositor'}</span>
+                ${isMe ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-600 text-white">Tú</span>' : ''}
+                ${r.isRegistered ? '<span class="text-emerald-600 text-xs" title="Cuenta verificada">✓</span>' : ''}
+              </div>
+            </td>
+            <td class="py-3.5 px-5">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-700">${r.doneCount || 0}/37</span>
+                <div class="w-20 bg-slate-200 rounded-full h-1.5 hidden sm:block">
+                  <div class="bg-brand-600 h-1.5 rounded-full" style="width:${pct}%"></div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-5 text-slate-700">${r.examsCount || 0}</td>
+            <td class="py-3.5 px-5 font-bold text-violet-700">${Number(r.avgScore || 0).toFixed(2)}</td>
+            <td class="py-3.5 px-5">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-brand-800 font-extrabold text-xs">${r.points || 0} pts</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    };
+      saveState();
+      renderDashboard();
+      renderSyllabus();
+      showToast('Progreso reiniciado correctamente', '↺');
+    }
+
+    // =========================================================================
+    // 6. MÓDULO DE TEMARIO Y ESTUDIO (37 TEMAS)
+    // =========================================================================
+    function renderSyllabus() {
+      const search = document.getElementById('syllabus-search').value.toLowerCase().trim();
+      const blockFilter = document.getElementById('syllabus-block-filter').value;
+      const statusFilter = document.getElementById('syllabus-status-filter').value;
+
+      const filtered = SYLLABUS_DATA.filter(t => {
+        const status = appState.topicStatus[t.id] || 'pendiente';
+        if (blockFilter !== 'all' && t.block !== blockFilter) return false;
+        if (statusFilter !== 'all' && status !== statusFilter) return false;
+        if (search) {
+          const haystack = `${t.title} ${t.official} ${t.summary.join(' ')} ${t.refs.join(' ')}`.toLowerCase();
+          if (!haystack.includes(search)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('syllabus-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500 text-sm">No se encontraron temas que coincidan con tu búsqueda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(t => {
+        const status = appState.topicStatus[t.id] || 'pendiente';
+        const isComun = t.block === 'comun';
+        const blockBadge = isComun
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-brand-700 border border-indigo-200">Común · Tema ${t.num}</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-50 text-violet-700 border border-violet-200">Informática · Tema ${t.num}</span>`;
+
+        const statusMap = {
+          pendiente: { label: 'Pendiente', cls: 'bg-slate-100 text-slate-600' },
+          estudiando: { label: 'En estudio', cls: 'bg-amber-100 text-amber-800' },
+          dominado: { label: 'Dominado ✓', cls: 'bg-emerald-100 text-emerald-800' }
+        };
+
+        const qCount = QUESTIONS_BANK.filter(q => q.topicId === t.id).length;
+
+        return `
+          <article class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm card-hover flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                ${blockBadge}
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${statusMap[status].cls}">${statusMap[status].label}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900 leading-snug">${t.title}</h3>
+              <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">${t.official}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button onclick="openTopicModal('${t.id}')" class="text-xs font-bold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1 transition">
+                <span>Estudiar apuntes</span>
+                <span>→</span>
+              </button>
+
+              <div class="flex items-center gap-1.5">
+                <button onclick="cycleTopicStatus('${t.id}')" title="Cambiar estado de estudio" class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold transition">
+                  ${status === 'dominado' ? '✓' : '○'}
+                </button>
+                <button onclick="startTopicMiniTest('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-brand-700 text-xs font-bold transition">
+                  Test (${qCount})
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function cycleTopicStatus(topicId) {
+      const order = ['pendiente', 'estudiando', 'dominado'];
+      const current = appState.topicStatus[topicId] || 'pendiente';
+      const next = order[(order.indexOf(current) + 1) % order.length];
+      appState.topicStatus[topicId] = next;
+      saveState();
+      renderSyllabus();
+      renderDashboard();
+      const labels = { pendiente: 'Pendiente', estudiando: 'En estudio', dominado: 'Dominado' };
+      showToast(`Tema marcado como: ${labels[next]}`);
+    }
+
+    function openTopicModal(topicId) {
+      const t = SYLLABUS_DATA.find(item => item.id === topicId);
+      if (!t) return;
+      currentModalTopicId = topicId;
+
+      document.getElementById('modal-topic-badge').textContent = t.block === 'comun' ? 'Bloque I · Parte Común' : 'Bloque II · Parte Específica Informática';
+      document.getElementById('modal-topic-num').textContent = `Tema ${t.num}`;
+      document.getElementById('modal-topic-title').textContent = t.title;
+      document.getElementById('modal-topic-official').textContent = t.official;
+
+      document.getElementById('modal-topic-summary').innerHTML = t.summary
+        .map(p => `<p class="p-3 rounded-xl bg-slate-50 border border-slate-100">${p}</p>`)
+        .join('');
+
+      document.getElementById('modal-topic-refs').innerHTML = t.refs
+        .map(r => `<li>${r}</li>`)
+        .join('');
+
+      document.getElementById('modal-topic-tip').textContent = t.tip;
+      document.getElementById('modal-topic-status').value = appState.topicStatus[topicId] || 'pendiente';
+      document.getElementById('modal-topic-note').value = (appState.topicNotes && appState.topicNotes[topicId]) || '';
+      document.getElementById('note-save-status').textContent = 'Sincronizado';
+
+      const testBtn = document.getElementById('modal-topic-test-btn');
+      testBtn.onclick = () => {
+        closeTopicModal();
+        startTopicMiniTest(topicId);
+      };
+
+      document.getElementById('topic-modal').classList.remove('hidden');
+    }
+
+    function saveTopicPersonalNote() {
+      if (!currentModalTopicId) return;
+      if (!appState.topicNotes) appState.topicNotes = {};
+      appState.topicNotes[currentModalTopicId] = document.getElementById('modal-topic-note').value;
+      document.getElementById('note-save-status').textContent = 'Guardado en la nube ✓';
+      saveState();
+      showToast('Nota personal guardada en tu cuenta', '📝');
+    }
+
+    function closeTopicModal() {
+      document.getElementById('topic-modal').classList.add('hidden');
+      currentModalTopicId = null;
+    }
+
+    function changeTopicStatusFromModal() {
+      if (!currentModalTopicId) return;
+      appState.topicStatus[currentModalTopicId] = document.getElementById('modal-topic-status').value;
+      saveState();
+      renderSyllabus();
+      renderDashboard();
+      showToast('Estado del tema actualizado');
+    }
+
+    // =========================================================================
+    // 7. DESCARGA DEL TEMARIO ESTRUCTURADO (.MD o .HTML IMPRIMIBLE)
+    // =========================================================================
+    function downloadFullSyllabus(format) {
+      let content = '';
+      let filename = '';
+      let mime = '';
+
+      if (format === 'md') {
+        filename = 'Temario_Desarrollado_C1_Informatica_JCCM.md';
+        mime = 'text/markdown;charset=utf-8';
+        content = `# PROGRAMA OFICIAL Y APUNTES RESUMIDOS\n## Cuerpo Ejecutivo, Escala Administrativa de Informática (Subgrupo C1) - JCCM\n\n---\n\n`;
+        content += `## BLOQUE I: PARTE COMÚN (10 TEMAS)\n\n`;
+        SYLLABUS_DATA.filter(t => t.block === 'comun').forEach(t => {
+          const cleanSummary = t.summary.map(s => `- ${s.replace(/<\/?strong>/g, '**')}`).join('\n');
+          content += `### Tema ${t.num}. ${t.title}\n**Epígrafes oficiales:** ${t.official}\n\n${cleanSummary}\n\n**Referencias:** ${t.refs.join(' | ')}\n> **Truco de examen:** ${t.tip}\n\n---\n\n`;
+        });
+        content += `## BLOQUE II: PARTE ESPECÍFICA - INFORMÁTICA (27 TEMAS)\n\n`;
+        SYLLABUS_DATA.filter(t => t.block === 'especifica').forEach(t => {
+          const cleanSummary = t.summary.map(s => `- ${s.replace(/<\/?strong>/g, '**')}`).join('\n');
+          content += `### Tema ${t.num}. ${t.title}\n**Epígrafes oficiales:** ${t.official}\n\n${cleanSummary}\n\n**Referencias:** ${t.refs.join(' | ')}\n> **Truco de examen:** ${t.tip}\n\n---\n\n`;
+        });
+      } else {
+        filename = 'Guia_Estudio_Imprimible_C1_Informatica_JCCM.html';
+        mime = 'text/html;charset=utf-8';
+        const topicsHtml = SYLLABUS_DATA.map(t => `
+          <div class="topic">
+            <span class="tag">${t.block === 'comun' ? 'Parte Común' : 'Parte Específica'} · Tema ${t.num}</span>
+            <h2>${t.title}</h2>
+            <p class="official"><strong>Epígrafes DOCM:</strong> ${t.official}</p>
+            <ul>${t.summary.map(s => `<li>${s}</li>`).join('')}</ul>
+            <p class="tip"><strong>Clave de examen:</strong> ${t.tip}</p>
+          </div>
+        `).join('');
+
+        content = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Temario C1 Informática JCCM</title>
+        <style>body{font-family:system-ui,sans-serif;max-width:850px;margin:2rem auto;padding:0 1rem;color:#1e293b;line-height:1.5}
+        h1{color:#312e81;border-bottom:2px solid #4f46e5;padding-bottom:.5rem}
+        .topic{border:1px solid #cbd5e1;border-radius:10px;padding:1rem 1.25rem;margin-bottom:1.25rem;page-break-inside:avoid}
+        .tag{font-size:.75rem;font-weight:700;color:#4f46e5;text-transform:uppercase}
+        h2{margin:.25rem 0 .5rem;font-size:1.15rem}
+        .official{background:#f1f5f9;padding:.5rem;border-radius:6px;font-size:.85rem}
+        .tip{background:#fffbeb;border-left:4px solid #f59e0b;padding:.5rem .75rem;font-size:.85rem}
+        @media print{button{display:none}}</style></head><body>
+        <button onclick="window.print()" style="padding:10px 16px;background:#4f46e5;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-bottom:1rem">🖨️ Imprimir o Guardar como PDF</button>
+        <h1>Programa Completo: Escala Administrativa de Informática (C1) - JCCM</h1>
+        <p>Convocatoria 2025-2026 · Junta de Comunidades de Castilla-La Mancha (37 Temas)</p>
+        ${topicsHtml}</body></html>`;
+      }
+
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Descargando ${filename}`, '⬇');
+    }
+
+    // =========================================================================
+    // 8. SIMULADOR DE EXÁMENES TIPO TEST
+    // =========================================================================
+    function populateExamTopicSelect() {
+      const sel = document.getElementById('exam-topic-select');
+      sel.innerHTML = SYLLABUS_DATA.map(t => {
+        const prefix = t.block === 'comun' ? `[Común T.${t.num}]` : `[Informática T.${t.num}]`;
+        const count = QUESTIONS_BANK.filter(q => q.topicId === t.id).length;
+        return `<option value="${t.id}">${prefix} ${t.title} (${count} preg.)</option>`;
+      }).join('');
+      document.getElementById('total-bank-count').textContent = QUESTIONS_BANK.length;
+    }
+
+    function toggleTopicSelector() {
+      const mode = document.getElementById('exam-mode').value;
+      const wrapper = document.getElementById('exam-topic-wrapper');
+      if (mode === 'topic') {
+        wrapper.classList.remove('hidden');
+      } else {
+        wrapper.classList.add('hidden');
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startTopicMiniTest(topicId) {
+      switchView('exam');
+      document.getElementById('exam-mode').value = 'topic';
+      toggleTopicSelector();
+      document.getElementById('exam-topic-select').value = topicId;
+      document.getElementById('exam-count').value = '10';
+      startExamFromConfig();
+    }
+
+    function quickStartExam(mode, count) {
+      switchView('exam');
+      document.getElementById('exam-mode').value = mode;
+      toggleTopicSelector();
+      document.getElementById('exam-count').value = String(count);
+      startExamFromConfig();
+    }
+
+    function startExamFromConfig() {
+      const mode = document.getElementById('exam-mode').value;
+      const requestedCount = parseInt(document.getElementById('exam-count').value, 10);
+      const penalty = parseFloat(document.getElementById('exam-penalty').value);
+      const timerMode = document.getElementById('exam-timer-mode').value;
+
+      let pool = [];
+      let title = '';
+
+      if (mode === 'full') {
+        // Proporción estilo JCCM (~25% común, ~75% específica)
+        const commonPool = shuffleArray(QUESTIONS_BANK.filter(q => q.topicId.startsWith('C')));
+        const specPool = shuffleArray(QUESTIONS_BANK.filter(q => q.topicId.startsWith('E')));
+        const targetCommon = Math.min(commonPool.length, Math.max(2, Math.round(requestedCount * 0.25)));
+        const targetSpec = Math.min(specPool.length, requestedCount - targetCommon);
+        pool = shuffleArray([...commonPool.slice(0, targetCommon), ...specPool.slice(0, targetSpec)]);
+        title = `Simulacro Completo (${pool.length} preguntas)`;
+      } else if (mode === 'comun') {
+        pool = shuffleArray(QUESTIONS_BANK.filter(q => q.topicId.startsWith('C'))).slice(0, requestedCount);
+        title = `Test Parte Común (${pool.length} preguntas)`;
+      } else if (mode === 'especifica') {
+        pool = shuffleArray(QUESTIONS_BANK.filter(q => q.topicId.startsWith('E'))).slice(0, requestedCount);
+        title = `Test Parte Específica Informática (${pool.length} preguntas)`;
+      } else if (mode === 'topic') {
+        const topicId = document.getElementById('exam-topic-select').value;
+        const topicObj = SYLLABUS_DATA.find(t => t.id === topicId);
+        pool = shuffleArray(QUESTIONS_BANK.filter(q => q.topicId === topicId)).slice(0, requestedCount);
+        title = `Test Tema ${topicObj.num}: ${topicObj.title}`;
+      } else if (mode === 'failed') {
+        const failedIds = appState.failedQuestionIds || [];
+        if (failedIds.length === 0) {
+          showToast('¡No tienes preguntas falladas pendientes de repasar!', '🎉');
+          return;
+        }
+        pool = shuffleArray(QUESTIONS_BANK.filter(q => failedIds.includes(q.id))).slice(0, requestedCount);
+        title = `Repaso de Fallos (${pool.length} preguntas)`;
+      }
+
+      if (pool.length === 0) {
+        showToast('No hay preguntas disponibles para esta selección.', '⚠️');
+        return;
+      }
+
+      // Mezclar opciones manteniendo referencia correcta
+      const preparedQuestions = pool.map(q => {
+        const indexedOptions = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        return {
+          ...q,
+          shuffledOptions,
+          correctIndex: shuffledOptions.findIndex(o => o.isCorrect)
+        };
+      });
+
+      clearInterval(activeExam.timerInterval);
+      activeExam = {
+        title,
+        questions: preparedQuestions,
+        userAnswers: {},
+        currentIndex: 0,
+        penalty,
+        timerEnabled: timerMode === 'on',
+        secondsRemaining: Math.ceil(preparedQuestions.length * 1.15) * 60,
+        timerInterval: null
+      };
+
+      document.getElementById('exam-config-panel').classList.add('hidden');
+      document.getElementById('exam-results-panel').classList.add('hidden');
+      document.getElementById('exam-active-panel').classList.remove('hidden');
+
+      document.getElementById('active-exam-title').textContent = activeExam.title;
+
+      const timerBox = document.getElementById('exam-timer-box');
+      if (activeExam.timerEnabled) {
+        timerBox.classList.remove('hidden');
+        updateTimerDisplay();
+        activeExam.timerInterval = setInterval(() => {
+          activeExam.secondsRemaining -= 1;
+          updateTimerDisplay();
+          if (activeExam.secondsRemaining <= 0) {
+            clearInterval(activeExam.timerInterval);
+            showToast('¡Tiempo agotado! Corrigiendo examen...', '⏰');
+            finishExam();
+          }
+        }, 1000);
+      } else {
+        timerBox.classList.add('hidden');
+      }
+
+      renderExamQuestion();
+      renderExamNavGrid();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, activeExam.secondsRemaining) / 60);
+      const secs = Math.max(0, activeExam.secondsRemaining) % 60;
+      const display = document.getElementById('exam-timer-display');
+      display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (activeExam.secondsRemaining <= 60) {
+        display.classList.add('text-rose-400');
+      } else {
+        display.classList.remove('text-rose-400');
+      }
+    }
+
+    function renderExamQuestion() {
+      const idx = activeExam.currentIndex;
+      const q = activeExam.questions[idx];
+      const topicObj = SYLLABUS_DATA.find(t => t.id === q.topicId);
+      const letters = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('q-number-label').textContent = `Pregunta ${idx + 1} de ${activeExam.questions.length}`;
+      document.getElementById('q-topic-label').textContent = topicObj
+        ? `${topicObj.block === 'comun' ? 'Común' : 'Informática'} · Tema ${topicObj.num}: ${topicObj.title}`
+        : q.topicId;
+      document.getElementById('q-text').textContent = q.q;
+
+      const selected = activeExam.userAnswers[idx];
+      document.getElementById('q-options').innerHTML = q.shuffledOptions.map((opt, optIdx) => {
+        const isSelected = selected === optIdx;
+        const cardStyle = isSelected
+          ? 'border-brand-600 bg-indigo-50/70 ring-2 ring-brand-500/30'
+          : 'border-slate-200 hover:border-brand-300 hover:bg-slate-50';
+        const circleStyle = isSelected
+          ? 'bg-brand-600 text-white border-brand-600'
+          : 'bg-white text-slate-600 border-slate-300';
+
+        return `
+          <button onclick="selectAnswer(${optIdx})" class="w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 ${cardStyle}">
+            <span class="w-7 h-7 rounded-lg border font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 ${circleStyle}">
+              ${letters[optIdx]}
+            </span>
+            <span class="text-sm font-medium text-slate-800 leading-relaxed">${opt.text}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('btn-prev-q').disabled = idx === 0;
+      document.getElementById('btn-next-q').textContent = idx === activeExam.questions.length - 1 ? 'Revisar última' : 'Siguiente →';
+
+      const answeredCount = Object.keys(activeExam.userAnswers).length;
+      document.getElementById('active-exam-progress-badge').textContent = `${answeredCount} / ${activeExam.questions.length} respondidas`;
+    }
+
+    function selectAnswer(optIdx) {
+      activeExam.userAnswers[activeExam.currentIndex] = optIdx;
+      renderExamQuestion();
+      renderExamNavGrid();
+    }
+
+    function clearCurrentAnswer() {
+      delete activeExam.userAnswers[activeExam.currentIndex];
+      renderExamQuestion();
+      renderExamNavGrid();
+    }
+
+    function prevQuestion() {
+      if (activeExam.currentIndex > 0) {
+        activeExam.currentIndex -= 1;
+        renderExamQuestion();
+        renderExamNavGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (activeExam.currentIndex < activeExam.questions.length - 1) {
+        activeExam.currentIndex += 1;
+        renderExamQuestion();
+        renderExamNavGrid();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      activeExam.currentIndex = idx;
+      renderExamQuestion();
+      renderExamNavGrid();
+    }
+
+    function renderExamNavGrid() {
+      const grid = document.getElementById('exam-nav-grid');
+      grid.innerHTML = activeExam.questions.map((_, i) => {
+        const isCurrent = i === activeExam.currentIndex;
+        const isAnswered = activeExam.userAnswers[i] !== undefined;
+        let cls = 'bg-slate-100 text-slate-600 border border-slate-300 hover:bg-slate-200';
+        if (isAnswered) cls = 'bg-brand-600 text-white border-brand-600';
+        if (isCurrent) cls += ' ring-2 ring-offset-1 ring-brand-500 font-extrabold';
+
+        return `<button onclick="jumpToQuestion(${i})" class="h-8 rounded-lg text-xs font-bold transition ${cls}">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function finishExam() {
+      clearInterval(activeExam.timerInterval);
+
+      let correct = 0;
+      let wrong = 0;
+      let blank = 0;
+
+      const failedSet = new Set(appState.failedQuestionIds || []);
+
+      activeExam.questions.forEach((q, idx) => {
+        const ans = activeExam.userAnswers[idx];
+        if (ans === undefined) {
+          blank += 1;
+        } else if (ans === q.correctIndex) {
+          correct += 1;
+          // Si la acertó, la sacamos del saco de fallos
+          failedSet.delete(q.id);
+        } else {
+          wrong += 1;
+          // Si la falló, la añadimos al saco de fallos
+          failedSet.add(q.id);
+        }
+      });
+
+      appState.failedQuestionIds = Array.from(failedSet);
+
+      const total = activeExam.questions.length;
+      const penaltyPoints = wrong * activeExam.penalty;
+      const netCorrect = Math.max(0, correct - penaltyPoints);
+      const scoreOver10 = ((netCorrect / total) * 10).toFixed(2);
+      const penaltyOver10 = ((penaltyPoints / total) * 10).toFixed(2);
+
+      // Guardar en historial
+      const todayStr = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+      appState.examsHistory.unshift({
+        date: todayStr,
+        title: activeExam.title,
+        score: scoreOver10,
+        correct,
+        wrong,
+        blank,
+        total
+      });
+      saveState();
+
+      // Mostrar pantalla de resultados
+      document.getElementById('exam-active-panel').classList.add('hidden');
+      document.getElementById('exam-results-panel').classList.remove('hidden');
+
+      document.getElementById('res-score').textContent = scoreOver10;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-blank').textContent = blank;
+      document.getElementById('res-penalty-deducted').textContent = `-${penaltyOver10}`;
+
+      const scoreNum = parseFloat(scoreOver10);
+      let msg = '';
+      if (scoreNum >= 8) msg = '¡Nivel sobresaliente! Estás en puntuación de plaza.';
+      else if (scoreNum >= 6.5) msg = '¡Muy buen resultado! Sigue consolidando los detalles.';
+      else if (scoreNum >= 5) msg = 'Aprobado. Revisa los fallos para subir tu nota de corte.';
+      else msg = 'Por debajo del 5. Repasa los apuntes de los temas fallados y vuelve a intentarlo.';
+      document.getElementById('res-feedback').textContent = msg;
+
+      document.getElementById('review-filter').value = 'all';
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const filter = document.getElementById('review-filter').value;
+      const container = document.getElementById('review-questions-list');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const items = activeExam.questions
+        .map((q, idx) => ({ q, idx, userAns: activeExam.userAnswers[idx] }))
+        .filter(item => {
+          if (filter === 'wrong') return item.userAns !== undefined && item.userAns !== item.q.correctIndex;
+          if (filter === 'blank') return item.userAns === undefined;
+          return true;
+        });
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">No hay preguntas en esta categoría de filtro.</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(({ q, idx, userAns }) => {
+        const isCorrect = userAns === q.correctIndex;
+        const isBlank = userAns === undefined;
+
+        let statusBadge = '';
+        let borderCls = '';
+        if (isBlank) {
+          statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">En blanco</span>';
+          borderCls = 'border-slate-200';
+        } else if (isCorrect) {
+          statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Correcta ✓</span>';
+          borderCls = 'border-emerald-200';
+        } else {
+          statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Fallada ✗</span>';
+          borderCls = 'border-rose-200';
+        }
+
+        const optionsHtml = q.shuffledOptions.map((opt, optIdx) => {
+          let optCls = 'bg-slate-50 border-slate-200 text-slate-700';
+          let tag = '';
+          if (optIdx === q.correctIndex) {
+            optCls = 'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold';
+            tag = '<span class="ml-auto text-xs font-bold text-emerald-700">✓ Correcta</span>';
+          } else if (optIdx === userAns && !isCorrect) {
+            optCls = 'bg-rose-50 border-rose-400 text-rose-950 font-semibold';
+            tag = '<span class="ml-auto text-xs font-bold text-rose-700">✗ Tu respuesta</span>';
+          }
+          return `
+            <div class="p-3 rounded-xl border text-xs sm:text-sm flex items-center gap-2.5 ${optCls}">
+              <span class="font-extrabold">${letters[optIdx]}.</span>
+              <span>${opt.text}</span>
+              ${tag}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white p-5 sm:p-6 rounded-2xl border ${borderCls} shadow-sm space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-400">Pregunta ${idx + 1}</span>
+              ${statusBadge}
+            </div>
+            <p class="font-bold text-slate-900 text-sm sm:text-base">${q.q}</p>
+            <div class="space-y-2">${optionsHtml}</div>
+            <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs text-slate-700 leading-relaxed">
+              <strong class="text-brand-800">Explicación:</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetExamToConfig() {
+      clearInterval(activeExam.timerInterval);
+      document.getElementById('exam-active-panel').classList.add('hidden');
+      document.getElementById('exam-results-panel').classList.add('hidden');
+      document.getElementById('exam-config-panel').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 9. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      populateExamTopicSelect();
+      renderDashboard();
+      renderSyllabus();
+    });
+  </script>
+</body>
+</html>
